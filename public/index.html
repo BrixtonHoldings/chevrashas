@@ -43,6 +43,10 @@ a { color: var(--wine); }
 h1, h2, h3 { font-family: var(--font-caps); font-weight: 400; letter-spacing: 0.1em; margin: 0; line-height: 1.2; text-wrap: balance; }
 .heb { font-family: var(--font-heb); font-weight: 700; }
 
+/* Seasonal notice across the very top */
+.banner { background: #ffd23f; color: var(--ink); border-bottom: 3px solid var(--wine); text-align: center; padding: 0.55rem 1rem; font-size: 1.08rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.2rem 0.8rem; }
+.banner .heb { color: var(--wine); font-size: 1.25rem; }
+
 /* Date bar */
 .topbar { background: var(--ink); color: #eadfc4; font-family: var(--font-caps); letter-spacing: 0.08em; font-size: 0.9rem; }
 .topbar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; padding-top: 0.35rem; padding-bottom: 0.35rem; }
@@ -239,6 +243,10 @@ nav a { font-size: 0.88rem; }
 </style>
 </head>
 <body>
+<div class="banner" id="chanBanner" role="status" hidden>
+  <span class="heb" lang="he" dir="rtl">חנוכה</span>
+  <span><strong>Chanukah:</strong> the second Maariv minyan is at <strong>5:20 PM</strong> instead of 8:00, Sunday Dec 6 to Thursday Dec 10.</span>
+</div>
 <div class="topbar"><div class="wrap">
   <div><span id="topdate"></span><span class="sep">|</span><span id="parshaTop"></span></div>
   <div><a href="#contact">Contact Us</a></div>
@@ -761,7 +769,8 @@ function daf(dayMs) {
   if (t0 > last) return;
   var on = t0 >= first, note = "Chanukah: second Maariv at 5:20 instead of 8:00, Sunday Dec 6 to Thursday Dec 10.";
   ["m2a", "m2b"].forEach(function (id) { if (on) $(id).textContent = "5:20"; });
-  ["chanA", "chanB"].forEach(function (id) { $(id).textContent = note; $(id).hidden = false; });
+  $("chanB").textContent = note; $("chanB").hidden = false;
+  $("chanBanner").hidden = false;
 })();
 
 // Date bar and the This Shabbos tile: fixed to today and the coming Shabbos.
