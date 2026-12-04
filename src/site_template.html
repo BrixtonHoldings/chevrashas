@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chevra Shas of Toronto</title>
+<meta name="description" content="Chevra Shas of Toronto, 3545 Bathurst Street. Davening times, the shul's hundred-year history, and how to donate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout: a modern shul-site skeleton (date bar, centred letterhead and menu, welcome
+   band with today's davening card, four tiles) printed in the old style: aged paper,
+   a warm modern serif with a clean sans, double rules, two inks. On wide screens type is sized from the
+   window height so Home shows without scrolling. */
+:root {
+  color-scheme: light;
+  --ink: #1c1610;
+  --wine: #8a2318;
+  --brass: #b08a3c;
+  --paper: #eadfc4;
+  --paper-light: #f6eeda;
+  --faded: #5d4d38;
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
+  --font-caps: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heb: "Frank Ruhl Libre", "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+html, body { margin: 0; }
+body {
+  color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.5;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(120, 84, 40, .14), transparent 40%),
+    radial-gradient(ellipse at 90% 85%, rgba(120, 84, 40, .16), transparent 45%),
+    var(--paper);
+  background-attachment: fixed;
+}
+[hidden] { display: none !important; }
+a { color: var(--wine); }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
+h1, h2, h3 { font-family: var(--font-caps); font-weight: 400; letter-spacing: 0.1em; margin: 0; line-height: 1.2; text-wrap: balance; }
+.heb { font-family: var(--font-heb); font-weight: 700; }
+
+/* Date bar */
+.topbar { background: var(--ink); color: #eadfc4; font-family: var(--font-caps); letter-spacing: 0.08em; font-size: 0.9rem; }
+.topbar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; padding-top: 0.35rem; padding-bottom: 0.35rem; }
+.topbar a { color: #eadfc4; text-decoration: none; }
+.topbar .sep { opacity: .5; margin: 0 0.5rem; }
+
+/* Header: letterhead centred, menu centred beneath */
+.header .wrap { display: flex; flex-direction: column; align-items: center; gap: 1.3rem; padding-top: 1.5rem; padding-bottom: 0; }
+.logo { display: block; width: 31.2rem; max-width: 80%; height: auto; margin: 0 auto; }
+nav {
+  width: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.1rem 0.3rem;
+  border-top: 3px double var(--ink); border-bottom: 3px double var(--ink); padding: 0.3rem 0;
+}
+nav a { font-family: var(--font-caps); letter-spacing: 0.12em; font-size: 1.05rem; color: var(--ink); text-decoration: none; padding: 0.2rem 0.8rem; white-space: nowrap; }
+nav a:hover { color: var(--wine); }
+nav a[aria-current="page"] { color: var(--wine); text-decoration: underline; text-underline-offset: 0.25em; }
+.btn, button {
+  display: inline-block; font-family: var(--font-caps); font-size: 1rem; letter-spacing: 0.1em; text-decoration: none; cursor: pointer;
+  color: var(--ink); background: var(--paper-light); border: 1px solid var(--ink); border-radius: 0;
+  box-shadow: 2px 2px 0 var(--ink); padding: 0.35rem 0.9rem;
+}
+.btn.solid, nav a.btn, button.today-btn { background: var(--wine); color: var(--paper-light); }
+nav a.btn { margin-left: 0.5rem; padding: 0.15rem 0.9rem; }
+.btn.light { background: transparent; color: #eadfc4; border-color: #eadfc4; box-shadow: 2px 2px 0 var(--brass); }
+button:disabled { opacity: .4; box-shadow: none; cursor: default; }
+button:active, .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+
+/* Pages */
+.page { display: none; }
+.page.on { display: block; }
+
+/* Home: welcome band */
+.hero { margin-top: 0.9rem; }
+.hero .inner {
+  background: var(--ink); color: #eadfc4; display: grid; gap: 1.1rem; align-items: center; grid-template-columns: minmax(0, 1fr);
+  padding: 1.2rem 1.2rem; outline: 1px solid var(--brass); outline-offset: -7px;
+}
+.hero .emblem { display: block; height: 4.3rem; width: auto; max-width: 100%; margin-bottom: 0.3rem; }
+.eyebrow { font-family: var(--font-caps); letter-spacing: 0.16em; color: var(--brass); }
+.hero h1 { font-family: var(--font-display); letter-spacing: 0.01em; font-size: clamp(2rem, 7.5vw, 3rem); margin: 0.2rem 0 0.4rem; }
+.hero p { margin: 0 0 0.9rem; font-size: 1.12rem; font-style: italic; max-width: 32rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.today { background: var(--paper-light); color: var(--ink); border: 3px double var(--ink); padding: 0.8rem 0.9rem; text-align: center; }
+.today h2 { font-size: 1.2rem; border-bottom: 1px solid var(--ink); padding-bottom: 0.25rem; margin-bottom: 0.3rem; }
+.daytext { font-style: italic; }
+.hebdate { font-family: var(--font-caps); letter-spacing: 0.1em; color: var(--wine); }
+.special { font-family: var(--font-caps); letter-spacing: 0.06em; color: var(--wine); font-size: 0.95rem; }
+.pair { display: flex; flex-direction: row-reverse; justify-content: center; align-items: stretch; gap: 0.9rem; margin: 0.5rem 0 0.7rem; }
+.pair section { flex: 1 1 0; min-width: 0; }
+.pair .label { font-family: var(--font-caps); letter-spacing: 0.1em; font-size: 0.92rem; }
+.pair .heb { color: var(--wine); font-size: 1.15rem; line-height: 1.1; }
+.big { font-family: var(--font-display); font-size: clamp(1.9rem, 9vw, 2.5rem); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.big small { display: block; font-family: var(--font-caps); font-size: 0.34em; letter-spacing: 0.1em; margin-top: 0.15rem; }
+.vr { border-left: 1px solid var(--ink); }
+.controls { display: flex; gap: 8px; align-items: stretch; }
+.controls input[type="date"] { flex: 1 1 8rem; min-width: 0; font: inherit; color: var(--ink); background: #fffaf0; border: 1px solid var(--ink); border-radius: 0; padding: 0.3rem 0.5rem; }
+
+/* Home: tiles */
+.tiles { padding: 1rem 0 1.2rem; }
+.tiles .wrap { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.tile { background: var(--paper-light); border: 1px solid var(--ink); border-top: 3px double var(--ink); padding: 0.75rem 0.9rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.tile h3 { font-size: 1.15rem; color: var(--wine); }
+.tile .sub { font-style: italic; color: var(--faded); font-size: 0.95rem; }
+.tile dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.8rem; }
+.tile dd { margin: 0; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+.tile p { margin: 0; }
+.chan { margin: 0.3rem 0 0; color: var(--wine); font-weight: 600; font-size: 0.95rem; }
+.tile .more { margin-top: auto; padding-top: 0.2rem; font-family: var(--font-caps); letter-spacing: 0.08em; }
+
+/* Inner pages */
+.pagehead { margin-top: 0.9rem; }
+.pagehead .inner { background: var(--ink); color: #eadfc4; padding: 1.1rem 1rem; text-align: center; outline: 1px solid var(--brass); outline-offset: -7px; }
+.pagehead h1 { font-size: 1.9rem; }
+.pagehead .heb { color: var(--brass); font-size: 1.3rem; }
+.wrap.body { padding: 1.3rem 1rem 2rem; display: flex; flex-direction: column; gap: 1.3rem; }
+.panel { background: var(--paper-light); border: 1px solid var(--ink); border-top: 3px double var(--ink); padding: 0.9rem 1rem; min-width: 0; }
+.panel h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.panel h2 .heb { color: var(--wine); font-size: 1.05rem; margin-left: 0.5rem; letter-spacing: 0; }
+.two { display: grid; gap: 1.2rem; }
+.stack { display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; }
+.pick { display: flex; align-items: center; gap: 0.6rem; text-align: center; }
+.parsha { flex: 1; min-width: 0; line-height: 1.15; }
+.parsha b { display: block; font-family: var(--font-heb); font-size: 1.8rem; }
+.parsha span { font-family: var(--font-caps); letter-spacing: 0.12em; }
+.times { margin: 0.6rem 0 0; }
+.times div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0.38rem 0; border-bottom: 1px dotted var(--faded); }
+.times div:last-child { border-bottom: 0; }
+.times dt small { display: block; text-align: left; font-family: var(--font-heb); font-size: 0.9rem; color: var(--faded); }
+.times dd { margin: 0; font-weight: 700; font-size: 1.12rem; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.times dd.words { font-size: 1rem; white-space: normal; text-align: right; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; text-align: left; }
+thead th { font-family: var(--font-caps); font-weight: 400; letter-spacing: 0.08em; font-size: 0.92rem; border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink); padding: 0.3rem 0; }
+td { padding: 0.42rem 0; border-bottom: 1px dotted var(--faded); }
+tbody tr:last-child td { border-bottom: 0; }
+th:nth-child(n+2), td:nth-child(n+2) { text-align: right; }
+td:nth-child(n+2) { font-weight: 700; }
+td:nth-child(3) { color: var(--wine); }
+tr.sel td:first-child { font-weight: 700; }
+.scroll { overflow-x: auto; }
+.full { min-width: 720px; }
+.full th, .full td { text-align: center; padding: 0.4rem 7px; white-space: nowrap; font-weight: 400; }
+.full td:nth-child(3) { color: inherit; }
+.full th:first-child, .full td:first-child { text-align: left; padding-left: 0; }
+.full td:first-child { font-weight: 700; font-family: var(--font-heb); font-size: 1.05rem; }
+.full tr.now td { background: rgba(138, 35, 24, .13); }
+.molad { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.molad span { display: block; font-family: var(--font-heb); color: var(--faded); font-size: 0.95rem; }
+.hint, .note { font-size: 0.9rem; font-style: italic; color: var(--faded); margin: 0.4rem 0 0; }
+.prose { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem; font-size: 1.1rem; }
+.prose p { margin: 0; }
+.prose h2 { font-size: 1.3rem; color: var(--wine); margin-top: 0.6rem; }
+.prose h2.chapter { font-family: var(--font-display); letter-spacing: 0.01em; color: var(--ink); font-size: 2rem; text-align: center; margin-top: 0.4rem; }
+.lede { font-size: 1.25rem; font-style: italic; text-align: center; text-wrap: balance; }
+.fleuron { display: flex; align-items: center; gap: 10px; color: var(--wine); font-size: 1.2rem; line-height: 1; margin: 0.6rem 0 0; }
+.fleuron::before, .fleuron::after { content: ""; flex: 1; border-top: 1px solid var(--ink); }
+ul.founders { margin: 0; padding-left: 1.2rem; }
+.email { font-weight: 700; overflow-wrap: anywhere; }
+
+/* Footer */
+.foot { background: var(--ink); color: #d9cdb2; font-family: var(--font-caps); letter-spacing: 0.08em; font-size: 0.92rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.5rem; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+
+@media (min-width: 860px) {
+  html { font-size: clamp(12.5px, 1.8vh, 17px); }
+  .wrap { padding: 0 1.5rem; }
+  .hero .inner { grid-template-columns: minmax(0, 1fr) 25rem; gap: 2.5rem; padding: 1.3rem 2.2rem; }
+  .tiles .wrap { grid-template-columns: repeat(4, 1fr); }
+  .two { grid-template-columns: 1fr 1fr; }
+  .wrap.body { padding: 1.3rem 1.5rem 2rem; }
+  .only-narrow { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div><span id="topdate"></span><span class="sep">|</span><span id="parshaTop"></span></div>
+  <div><a href="#contact">Contact Us</a></div>
+</div></div>
+
+<header class="header"><div class="wrap">
+  <a href="#home"><img class="logo" src="logo.png" width="1269" height="218" alt="Chevra Shas of Toronto, 3545 Bathurst Street"></a>
+  <nav id="nav" aria-label="Pages">
+    <a href="#home">Home</a>
+    <a href="#times">Davening</a>
+    <a href="#about">Our Shul</a>
+    <a href="#contact">Contact</a>
+    <a href="#donate" class="btn">Donate</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="page on" id="p-home">
+  <section class="hero"><div class="wrap"><div class="inner">
+    <div>
+      <img class="emblem" src="img/emblem-light.png" width="863" height="279" alt="One hundred years, 5687 to 5787">
+      <h1>Welcome to Chevra Shas</h1>
+      <p>Davening and learning every day of the year at 3545 Bathurst Street, in a shul now entering its hundredth year.</p>
+      <div class="cta">
+        <a class="btn solid" href="#times">Davening Times</a>
+        <a class="btn light" href="#about">Our Story</a>
+      </div>
+    </div>
+    <aside class="today" aria-live="polite">
+      <h2>Today's Davening</h2>
+      <div class="daytext" id="daytext"></div>
+      <div class="hebdate" id="hebdate"></div>
+      <div class="special" id="special" hidden></div>
+      <div class="pair" id="todayTimes"></div>
+      <div class="controls">
+        <button type="button" id="prev" aria-label="Previous day">‹</button>
+        <input type="date" id="date" aria-label="Date">
+        <button type="button" id="next" aria-label="Next day">›</button>
+        <button type="button" id="today" class="today-btn">Today</button>
+      </div>
+    </aside>
+  </div></div></section>
+
+  <section class="tiles"><div class="wrap">
+    <div class="tile">
+      <h3>Weekday Minyanim</h3>
+      <div class="sub">Every day of the week</div>
+      <dl>
+        <dt>Shacharis</dt><dd>7:45</dd>
+        <dt>Shacharis, Sunday</dt><dd>8:00</dd>
+        <dt>Maariv, second minyan</dt><dd id="m2a">8:00</dd>
+      </dl>
+      <p class="chan" id="chanA" hidden></p>
+      <p class="sub">Mincha ten minutes before shkiah, then Maariv.</p>
+      <a class="more" href="#times">All davening times</a>
+    </div>
+    <div class="tile">
+      <h3>This Shabbos</h3>
+      <div class="sub" id="hsParsha"></div>
+      <dl>
+        <dt>Candle lighting</dt><dd id="hsCandles"></dd>
+        <dt>Mincha, Erev Shabbos</dt><dd id="hsFriMincha"></dd>
+        <dt>Shacharis</dt><dd>9:00</dd>
+        <dt>Mincha</dt><dd id="hsMincha"></dd>
+        <dt>Maariv, Motzei Shabbos</dt><dd id="hsMotzei"></dd>
+      </dl>
+      <a class="more" href="#times">Full Shabbos schedule</a>
+    </div>
+    <div class="tile">
+      <h3>Daf Yomi</h3>
+      <div class="sub">Two shiurim daily, in Yiddish</div>
+      <p><strong>Today's daf:</strong> <span id="dafToday"></span></p>
+      <p><strong>8:45 to 9:45 AM:</strong> Rabbi Chaim Tzvi Margulies</p>
+      <p><strong>7:00 to 8:00 PM:</strong> Rabbi Chaim Mandel</p>
+      <a class="more" href="#about">About our shul</a>
+    </div>
+    <div class="tile">
+      <h3>Support the Shul</h3>
+      <div class="sub">Tax-deductible receipts</div>
+      <p>By cheque in the mail, or by e-transfer.</p>
+      <a class="more" href="#donate">How to donate</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- DAVENING -->
+<div class="page" id="p-times">
+  <div class="pagehead"><div class="wrap"><div class="inner"><div class="heb" lang="he" dir="rtl">זמני תפילה</div><h1>Davening Times</h1></div></div></div>
+  <div class="wrap body">
+    <div class="two">
+      <div class="stack">
+        <section class="panel">
+          <h2>Weekdays <span class="heb" lang="he" dir="rtl">זמני תפילה לחול</span></h2>
+          <dl class="times">
+            <div><dt>Shacharis<small lang="he" dir="rtl">שחרית</small></dt><dd>7:45</dd></div>
+            <div><dt>Shacharis, Sunday<small lang="he" dir="rtl">שחרית יום א׳</small></dt><dd>8:00</dd></div>
+            <div><dt>Mincha and Maariv<small lang="he" dir="rtl">מנחה -- מעריב</small></dt><dd class="words">Ten minutes before shkiah</dd></div>
+            <div><dt>Maariv, second minyan<small lang="he" dir="rtl">מעריב - מנין ב׳</small></dt><dd id="m2b">8:00</dd></div>
+          </dl>
+          <p class="chan" id="chanB" hidden></p>
+        </section>
+        <section class="panel">
+          <h2>The Next Seven Days</h2>
+          <table>
+            <thead><tr><th>Day</th><th>Shacharis</th><th>Mincha</th><th>Maariv</th></tr></thead>
+            <tbody id="week"></tbody>
+          </table>
+          <p class="hint">Starts from the date chosen on the Home page.</p>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>Shabbos <span class="heb" lang="he" dir="rtl">זמני תפילה לשבת תשפ״ז</span></h2>
+        <div class="pick">
+          <button type="button" id="sprev" aria-label="Previous Shabbos">‹</button>
+          <div class="parsha" id="sname" aria-live="polite"></div>
+          <button type="button" id="snext" aria-label="Next Shabbos">›</button>
+        </div>
+        <div class="daytext" id="sdate" style="text-align:center"></div>
+        <dl class="times" id="stimes"></dl>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>How the Shabbos Times Are Set</h2>
+      <dl class="times">
+        <div><dt>Candle lighting</dt><dd class="words">18 minutes before shkiah</dd></div>
+        <div><dt>Mincha, Erev Shabbos</dt><dd class="words">10 minutes before shkiah</dd></div>
+        <div><dt>Shacharis, Shabbos</dt><dd class="words">9:00</dd></div>
+        <div><dt>Mincha, Shabbos</dt><dd class="words">20 minutes before shkiah</dd></div>
+        <div><dt>Maariv, Motzei Shabbos</dt><dd class="words">60 minutes after shkiah</dd></div>
+        <div><dt>Rabbeinu Tam</dt><dd class="words">72 minutes after shkiah</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel">
+      <h2>Shabbos Schedule, 5787</h2>
+      <div class="scroll">
+        <table class="full">
+          <thead><tr><th>Parsha</th><th>Friday</th><th>Candles</th><th>Mincha Fri.</th><th>Shkiah</th><th>Shacharis</th><th>Mincha</th><th>Maariv</th><th>Rabbeinu Tam</th></tr></thead>
+          <tbody id="full"></tbody>
+        </table>
+      </div>
+      <p class="hint only-narrow">Slide the table sideways to see every column.</p>
+      <p class="hint">Bereishis to Vayechi follow the shul's printed schedule. From Shemos on, the times are worked out from the rules above.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Rosh Chodesh and Molad</h2>
+      <ul class="molad">
+        <li><strong>Cheshvan:</strong> Sunday and Monday. Molad Sunday morning, 9:43 and 2 chalakim.
+          <span lang="he" dir="rtl">ר״ח חשון - יום א׳ ויום ב׳. המולד: יום א׳ בשעה 9:43 בבוקר ו-2 חלקים.</span></li>
+        <li><strong>Kislev:</strong> Tuesday and Wednesday. Molad Monday night (leil Tuesday), 10:27 and 3 chalakim.
+          <span lang="he" dir="rtl">ר״ח כסלו - יום ג׳ ויום ד׳. המולד: ליל ג׳ בשעה 10:27 ו-3 חלקים.</span></li>
+        <li><strong>Teves:</strong> Thursday and Friday. Molad Wednesday before noon, 11:11 and 4 chalakim.
+          <span lang="he" dir="rtl">ר״ח טבת - יום ה׳ ויום ו׳. המולד: יום ד׳ לפני הצהרים בשעה 11:11 ו-4 חלקים.</span></li>
+      </ul>
+    </section>
+
+    <p class="note">On weekdays Mincha is called ten minutes before shkiah at 3545 Bathurst Street, and Maariv thirteen minutes after Mincha. All times are Toronto local time.</p>
+  </div>
+</div>
+
+<!-- OUR SHUL -->
+<div class="page" id="p-about">
+  <div class="pagehead"><div class="wrap"><div class="inner"><div class="heb" lang="he" dir="rtl">חברה ש״ס דפה טורונטו</div><h1>Our Shul</h1></div></div></div>
+  <div class="wrap body"><div class="prose">
+    <p class="lede">Chevra Shas of Toronto is a shul at 3545 Bathurst Street where Yidden have come to daven and learn for a hundred years.</p>
+    <h2>Davening</h2>
+    <p>There are minyanim every day: weekdays, Shabbos and Yom Tov. Today's times are on the <a href="#home">Home</a> page, and the full schedule is under <a href="#times">Davening</a>.</p>
+    <h2>Daf Yomi</h2>
+    <p>Two Daf Yomi shiurim are given every day, both in Yiddish. The morning shiur is delivered by Rabbi Chaim Tzvi Margulies, and the evening shiur by Rabbi Chaim Mandel.</p>
+    <h2>Mikvah</h2>
+    <p>The men's mikvah at the shul is open for daily use.</p>
+
+    <div class="fleuron" aria-hidden="true">❦</div>
+    <h2 class="chapter">One Hundred Years of Learning</h2>
+    <p class="lede">Chevra Shas was never founded as a congregation. It began as a chevra: a circle of men bound together by a Gemara.</p>
+
+    <h2>From Poland to Spadina</h2>
+    <p>They came from the towns of Poland, from Kielce, Radom, Ostrowiec and the shtetlach around them. In the first decades of the 1900s they rebuilt their lives around Spadina Avenue and Kensington Market, building big shuls and small shtiebelach. One group among them was different: its members came together to learn.</p>
+
+    <h2>Born in the Polishe Shul</h2>
+    <p>The chevra first gathered in 1927 in the downstairs beis medrash of Beth Jacob, the Polishe shul at 23 Henry Street, whose rabbi was Rabbi Yehuda Leib Graubart, author of <em>Chavalim Ba'Ne'imim</em>.</p>
+    <p>The Yiddish press of the day shows the chevra there. In June 1931 the Ozarover Rebbe stayed in Toronto, davened in the Chevra Shas beis medrash and held his tischen there on Shabbos. That summer the chevra brought in a new sefer Torah, donated by Reb Eliyahu Eisenberg.</p>
+    <p>In November 1931 a small newspaper notice announced that the chevra was looking to buy a field for a beis olam. That field became the Chevra Shas section of Bathurst Lawn Cemetery, where the chevra's families are laid to rest to this day.</p>
+
+    <h2>Founded Chanukah 5687</h2>
+    <p>The shul's old sign at 3545 Bathurst says it plainly in Hebrew: founded Chanukah 5687, December 1926.</p>
+    <p>On April 22, 1932, Ontario issued Letters Patent that put the chevra on the record. The founders named in it were:</p>
+    <ul class="founders">
+      <li>Morris Rosensweig, merchant</li>
+      <li>Rafal Naiman, paperhanger</li>
+      <li>David Handlar, bag dealer</li>
+      <li>Fishel Brodbeker, furrier</li>
+      <li>Samuel Lowsky, baker</li>
+    </ul>
+    <p>Their purposes were to conduct Jewish worship, to promote the study of the Talmud, to hold religious classes, and to maintain a cemetery.</p>
+
+    <h2>A House of Study on Cecil Street</h2>
+    <p>By the early 1930s the chevra had a home of its own at 32 Cecil Street. It had about fifty members and was a house of study more than a house of worship, with an influence on the city's religious life far beyond its size. Its first president was M. Rosenzweig.</p>
+
+    <h2>Rabbi Price and the Yeshiva</h2>
+    <p>In 1937 the chevra invited a young scholar, Rabbi Avraham Aharon Price, who had made his way from Berlin to Paris, to come to Toronto to lead the chevra and to found a yeshiva for the city's young men.</p>
+    <p>Rabbi Price later recalled, with a smile, that he was offered fifty dollars a week, more than the mayor of Toronto was earning. The chevra's class of higher learning, organized and first taught by Nachman Shemen, grew under him into a flourishing yeshiva.</p>
+
+    <h2>North to Bathurst</h2>
+    <p>In 1963 the chevra followed its families north, as Toronto's Jewish community moved up Bathurst Street. The Cecil Street building was sold in 1965, and 3545 Bathurst became home. The learning went on as before, with a seudas mitzvah for each siyum and Shas begun again.</p>
+
+    <h2>The Sound of Torah Has Not Stopped</h2>
+    <p>About ten years ago, most of the old members had moved on or passed away, and the shul was in danger of closing. Then a few young families who had moved into the area decided to give it new life.</p>
+    <p>To this day the sound of davening and Torah is heard within its walls, with shiurim and davening throughout the year. It was never the biggest shul in Toronto. It was simply the place where Yidden came to learn. It still is.</p>
+    <p class="lede">May it continue for the next hundred years, until Mashiach.</p>
+  </div></div>
+</div>
+
+<!-- DONATE -->
+<div class="page" id="p-donate">
+  <div class="pagehead"><div class="wrap"><div class="inner"><h1>Donate</h1></div></div></div>
+  <div class="wrap body">
+    <p class="lede" style="margin:0">Your support keeps the shul open for davening and learning every day.</p>
+    <div class="two">
+      <section class="panel">
+        <h2>By Cheque</h2>
+        <p style="margin:0">Mail a cheque to the shul for a tax-deductible receipt:</p>
+        <p style="margin:0.5rem 0 0"><strong>Chevra Shas</strong><br>3545 Bathurst Street<br>Toronto, Ontario M6A 2C7</p>
+      </section>
+      <section class="panel">
+        <h2>By E-Transfer</h2>
+        <p style="margin:0">Send an e-transfer to:</p>
+        <p style="margin:0.5rem 0 0" class="email"><a href="mailto:Chevrashas1926@gmail.com">Chevrashas1926@gmail.com</a></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact">
+  <div class="pagehead"><div class="wrap"><div class="inner"><h1>Contact Us</h1></div></div></div>
+  <div class="wrap body"><div class="two">
+    <section class="panel">
+      <h2>Address</h2>
+      <p style="margin:0">3545 Bathurst Street<br>Toronto, Ontario M6A 2C7</p>
+      <p style="margin:0.5rem 0 0"><a href="https://www.google.com/maps/search/?api=1&amp;query=3545+Bathurst+Street+Toronto+ON">Open in Google Maps</a></p>
+    </section>
+    <section class="panel">
+      <h2>Email</h2>
+      <p style="margin:0" class="email"><a href="mailto:Chevrashas1926@gmail.com">Chevrashas1926@gmail.com</a></p>
+      <h2 style="margin-top:0.9rem">Davening</h2>
+      <p style="margin:0">Minyanim every day. See <a href="#times">Davening</a> for the times.</p>
+    </section>
+  </div></div>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div>Chevra Shas of Toronto</div>
+  <div>3545 Bathurst Street, Toronto, Ontario M6A 2C7</div>
+</div></footer>
+
+<script>
+/*CALC*/
+
+var LAT = 43.7297, LON = -79.4318, TZ = "America/Toronto", DAY = 86400000, MIN = 60000;
+
+// The shul's printed schedule for 5787. d is the Friday. c candle lighting, s shkiah,
+// m Mincha Shabbos, mv Maariv Motzei Shabbos, rt Rabbeinu Tam.
+var PRINTED = [
+  { p: "בראשית", e: "Bereishis", d: "2026-10-09", n: "Mevorchim Cheshvan", c: "6:26", s: "6:44", m: "6:20", mv: "7:40", rt: "7:55" },
+  { p: "נח", e: "Noach", d: "2026-10-16", n: "", c: "6:14", s: "6:32", m: "6:10", mv: "7:30", rt: "7:43" },
+  { p: "לך לך", e: "Lech Lecha", d: "2026-10-23", n: "", c: "6:03", s: "6:21", m: "6:00", mv: "7:15", rt: "7:32" },
+  { p: "וירא", e: "Vayeira", d: "2026-10-30", n: "", c: "5:52", s: "6:10", m: "5:50", mv: "7:05", rt: "7:22" },
+  { p: "חיי שרה", e: "Chayei Sarah", d: "2026-11-06", n: "Mevorchim Kislev", c: "4:43", s: "5:01", m: "4:40", mv: "6:00", rt: "6:13" },
+  { p: "תולדות", e: "Toldos", d: "2026-11-13", n: "", c: "4:35", s: "4:53", m: "4:35", mv: "5:50", rt: "6:05" },
+  { p: "ויצא", e: "Vayeitzei", d: "2026-11-20", n: "", c: "4:29", s: "4:47", m: "4:30", mv: "5:45", rt: "5:59" },
+  { p: "וישלח", e: "Vayishlach", d: "2026-11-27", n: "", c: "4:25", s: "4:43", m: "4:25", mv: "5:40", rt: "5:55" },
+  { p: "וישב", e: "Vayeishev", d: "2026-12-04", n: "1st of Chanukah, Mevorchim Teves", c: "4:22", s: "4:40", m: "4:20", mv: "5:40", rt: "5:53" },
+  { p: "מקץ", e: "Mikeitz", d: "2026-12-11", n: "Rosh Chodesh, 8th of Chanukah", c: "4:22", s: "4:40", m: "4:20", mv: "5:40", rt: "5:53" },
+  { p: "ויגש", e: "Vayigash", d: "2026-12-18", n: "", c: "4:24", s: "4:42", m: "4:25", mv: "5:40", rt: "5:55" },
+  { p: "ויחי", e: "Vayechi", d: "2026-12-25", n: "", c: "4:27", s: "4:45", m: "4:25", mv: "5:45", rt: "5:58" }
+];
+// Weeks after the printed schedule: parsha names only, times worked out from the rules.
+var LATER = [
+  ["שמות", "Shemos", "2027-01-01"], ["וארא", "Va'eira", "2027-01-08"], ["בא", "Bo", "2027-01-15"],
+  ["בשלח", "Beshalach", "2027-01-22"], ["יתרו", "Yisro", "2027-01-29"], ["משפטים", "Mishpatim", "2027-02-05"],
+  ["תרומה", "Terumah", "2027-02-12"], ["תצוה", "Tetzaveh", "2027-02-19"], ["כי תשא", "Ki Sisa", "2027-02-26"],
+  ["ויקהל", "Vayakhel", "2027-03-05"], ["פקודי", "Pekudei", "2027-03-12"], ["ויקרא", "Vayikra", "2027-03-19"],
+  ["צו", "Tzav", "2027-03-26"], ["שמיני", "Shemini", "2027-04-02"], ["תזריע", "Tazria", "2027-04-09"],
+  ["מצורע", "Metzora", "2027-04-16"]
+];
+
+var timeFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: true });
+var longDay = new Intl.DateTimeFormat("en-CA", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric" });
+var shortDay = new Intl.DateTimeFormat("en-CA", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
+var hebDay = new Intl.DateTimeFormat("en-u-ca-hebrew", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
+var monthDay = new Intl.DateTimeFormat("en-CA", { timeZone: "UTC", month: "short", day: "numeric" });
+
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+function isoToMs(s) { var a = s.split("-"); return Date.UTC(+a[0], +a[1] - 1, +a[2]); }
+function iso(ms) { var d = new Date(ms); return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); }
+function torontoToday() {
+  var p = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+  var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+  return Date.UTC(+o.year, +o.month - 1, +o.day);
+}
+// Clock text ("4:22") of an instant, in Toronto time.
+function clock(ms) { return timeFmt.format(new Date(ms)).replace(/\./g, "").split(/\s+/)[0]; }
+// Sunset (shkiah) of a calendar day at the shul, rounded down to the minute.
+function shkiah(dayMs) {
+  var d = new Date(dayMs);
+  return dayMs + Math.floor(sunsetUtcMinutes(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), LAT, LON)) * MIN;
+}
+// Shift an afternoon clock text by some minutes: addMin("4:40", -10) is "4:30".
+function addMin(t, n) {
+  var a = t.split(":"), m = (+a[0] % 12) * 60 + +a[1] + n, h = Math.floor(m / 60) % 12;
+  return (h === 0 ? 12 : h) + ":" + pad(m % 60);
+}
+
+PRINTED.forEach(function (w) { w.ms = isoToMs(w.d); });
+// All the times of one Shabbos, given its Friday.
+function shabbosFor(friMs) {
+  for (var i = 0; i < PRINTED.length; i++) {
+    var w = PRINTED[i];
+    if (w.ms === friMs) return { ms: friMs, p: w.p, e: w.e, n: w.n, c: w.c, fm: addMin(w.s, -10), s: w.s, m: w.m, mv: w.mv, rt: w.rt };
+  }
+  var s = shkiah(friMs), s2 = shkiah(friMs + DAY), name = ["", ""];
+  LATER.forEach(function (x) { if (isoToMs(x[2]) === friMs) name = x; });
+  return { ms: friMs, p: name[0], e: name[1], n: "", c: clock(s - 18 * MIN), fm: clock(s - 10 * MIN), s: clock(s),
+           m: clock(s2 - 20 * MIN), mv: clock(s2 + 60 * MIN), rt: clock(s2 + 72 * MIN) };
+}
+var SHABBOS = PRINTED.map(function (w) { return shabbosFor(w.ms); })
+  .concat(LATER.map(function (x) { return shabbosFor(isoToMs(x[2])); }));
+
+// The davening of one calendar day.
+function times(dayMs) {
+  var dow = new Date(dayMs).getUTCDay(), w;
+  if (dow === 5) {
+    w = shabbosFor(dayMs);
+    return { shach: "7:45", mincha: w.fm, maariv: "", special: "Erev Shabbos" + (w.e ? " " + w.e : ""),
+      items: [["Shacharis", "שחרית", "7:45", "AM"], ["Candle Lighting", "הדלקת נרות", w.c, "PM"], ["Mincha", "מנחה", w.fm, "PM"]] };
+  }
+  if (dow === 6) {
+    w = shabbosFor(dayMs - DAY);
+    return { shach: "9:00", mincha: w.m, maariv: w.mv, special: "Shabbos" + (w.e ? " " + w.e : ""),
+      items: [["Shacharis", "שחרית", "9:00", "AM"], ["Mincha", "מנחה", w.m, "PM"], ["Maariv", "מעריב", w.mv, "PM"]] };
+  }
+  var sh = dow === 0 ? "8:00" : "7:45", mi = shkiah(dayMs) - 10 * MIN, mincha = clock(mi), maariv = clock(mi + 13 * MIN);
+  return { shach: sh, mincha: mincha, maariv: maariv, special: "",
+    items: [["Shacharis", "שחרית", sh, "AM"], ["Mincha", "מנחה", mincha, "PM"], ["Maariv", "מעריב", maariv, "PM"]] };
+}
+
+var selected = torontoToday();
+var $ = function (id) { return document.getElementById(id); };
+
+function render() {
+  var t = times(selected);
+  $("todayTimes").innerHTML = t.items.map(function (x) {
+    return '<section><div class="heb" lang="he" dir="rtl">' + x[1] + '</div><div class="label">' + x[0] +
+           '</div><div class="big">' + x[2] + "<small>" + x[3] + "</small></div></section>";
+  }).join('<div class="vr" aria-hidden="true"></div>');
+  $("daytext").textContent = longDay.format(new Date(selected)) + (selected === torontoToday() ? " (today)" : "");
+  $("hebdate").textContent = hebDay.format(new Date(selected + DAY / 2));
+  $("special").hidden = !t.special;
+  $("special").textContent = t.special;
+  $("date").value = iso(selected);
+  var rows = "";
+  for (var i = 0; i < 7; i++) {
+    var day = selected + i * DAY, w = times(day);
+    rows += "<tr" + (i === 0 ? ' class="sel"' : "") + "><td>" + shortDay.format(new Date(day)) + "</td><td>" + w.shach +
+            "</td><td>" + w.mincha + "</td><td>" + (w.maariv || "–") + "</td></tr>";
+  }
+  $("week").innerHTML = rows;
+}
+
+// Shabbos section: open on the coming Shabbos, or the last one listed.
+var sIdx = SHABBOS.length - 1;
+for (var k = 0; k < SHABBOS.length; k++) { if (SHABBOS[k].ms + DAY >= torontoToday()) { sIdx = k; break; } }
+
+function row(label, heb, time) {
+  return "<div><dt>" + label + '<small lang="he" dir="rtl">' + heb + "</small></dt><dd>" + time + "</dd></div>";
+}
+function renderShabbos() {
+  var w = SHABBOS[sIdx];
+  $("sname").innerHTML = '<b lang="he" dir="rtl">' + w.p + "</b><span>" + w.e + "</span>";
+  $("sdate").textContent = "Friday, " + monthDay.format(new Date(w.ms)) + " and Shabbos, " + monthDay.format(new Date(w.ms + DAY)) + (w.n ? ". " + w.n : "");
+  $("stimes").innerHTML =
+    row("Candle lighting", "הדלקת נרות", w.c) +
+    row("Mincha, Erev Shabbos", "מנחה עש״ק", w.fm) +
+    row("Shkiah", "שקיעה", w.s) +
+    row("Shacharis", "שחרית", "9:00") +
+    row("Mincha, Shabbos", "מנחה שב״ק", w.m) +
+    row("Maariv, Motzei Shabbos", "מעריב מוצאי שבת", w.mv) +
+    row("Motzei Shabbos, Rabbeinu Tam", "מוצש״ק ר״ת", w.rt);
+  $("sprev").disabled = sIdx === 0;
+  $("snext").disabled = sIdx === SHABBOS.length - 1;
+  $("full").innerHTML = SHABBOS.map(function (x, i) {
+    return "<tr" + (i === sIdx ? ' class="now"' : "") + '><td lang="he" dir="rtl">' + x.p + "</td><td>" + monthDay.format(new Date(x.ms)) +
+      "</td><td>" + x.c + "</td><td>" + x.fm + "</td><td>" + x.s + "</td><td>9:00</td><td>" + x.m + "</td><td>" + x.mv + "</td><td>" + x.rt + "</td></tr>";
+  }).join("");
+}
+
+$("prev").addEventListener("click", function () { selected -= DAY; render(); });
+$("next").addEventListener("click", function () { selected += DAY; render(); });
+$("today").addEventListener("click", function () { selected = torontoToday(); render(); });
+$("date").addEventListener("change", function (e) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(e.target.value);
+  if (m) { selected = Date.UTC(+m[1], +m[2] - 1, +m[3]); render(); }
+});
+$("sprev").addEventListener("click", function () { if (sIdx > 0) { sIdx--; renderShabbos(); } });
+$("snext").addEventListener("click", function () { if (sIdx < SHABBOS.length - 1) { sIdx++; renderShabbos(); } });
+render();
+renderShabbos();
+
+// Daf Yomi: the cycle that began with Berachos 2 on January 5, 2020. Each entry is
+// [name, Hebrew name, first daf, last daf]; cycles repeat every 2,711 days.
+var SHAS = [["Berachos","ברכות",2,64],["Shabbos","שבת",2,157],["Eruvin","עירובין",2,105],["Pesachim","פסחים",2,121],
+  ["Shekalim","שקלים",2,22],["Yoma","יומא",2,88],["Sukkah","סוכה",2,56],["Beitzah","ביצה",2,40],["Rosh Hashanah","ראש השנה",2,35],
+  ["Taanis","תענית",2,31],["Megillah","מגילה",2,32],["Moed Katan","מועד קטן",2,29],["Chagigah","חגיגה",2,27],["Yevamos","יבמות",2,122],
+  ["Kesubos","כתובות",2,112],["Nedarim","נדרים",2,91],["Nazir","נזיר",2,66],["Sotah","סוטה",2,49],["Gittin","גיטין",2,90],
+  ["Kiddushin","קידושין",2,82],["Bava Kamma","בבא קמא",2,119],["Bava Metzia","בבא מציעא",2,119],["Bava Basra","בבא בתרא",2,176],
+  ["Sanhedrin","סנהדרין",2,113],["Makkos","מכות",2,24],["Shevuos","שבועות",2,49],["Avodah Zarah","עבודה זרה",2,76],["Horayos","הוריות",2,14],
+  ["Zevachim","זבחים",2,120],["Menachos","מנחות",2,110],["Chullin","חולין",2,142],["Bechoros","בכורות",2,61],["Arachin","ערכין",2,34],
+  ["Temurah","תמורה",2,34],["Kerisos","כריתות",2,28],["Meilah","מעילה",2,22],["Kinnim","קינים",23,25],["Tamid","תמיד",26,33],
+  ["Middos","מדות",34,37],["Niddah","נדה",2,73]];
+var CYCLE = SHAS.reduce(function (n, m) { return n + m[3] - m[2] + 1; }, 0);
+function hebNum(n) {
+  var out = "", H = ["", "ק", "ר"], T = ["", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"], U = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"];
+  out += H[Math.floor(n / 100)]; n %= 100;
+  if (n === 15) out += "טו"; else if (n === 16) out += "טז"; else out += T[Math.floor(n / 10)] + U[n % 10];
+  return out.length > 1 ? out.slice(0, -1) + "״" + out.slice(-1) : out + "׳";
+}
+function daf(dayMs) {
+  var n = Math.round((dayMs - Date.UTC(2020, 0, 5)) / DAY) % CYCLE;
+  if (n < 0) n += CYCLE;
+  for (var i = 0; i < SHAS.length; i++) {
+    var m = SHAS[i], len = m[3] - m[2] + 1;
+    if (n < len) return { en: m[0] + " " + (m[2] + n), he: m[1] + " " + hebNum(m[2] + n) };
+    n -= len;
+  }
+}
+(function () {
+  var d = daf(torontoToday()), html = d.en + ' <span class="heb" lang="he" dir="rtl">' + d.he + "</span>";
+  $("dafToday").innerHTML = html;
+  $("dafToday2").innerHTML = html;
+})();
+
+// Chanukah 5787: on the weekday nights of Chanukah (Sunday Dec 6 to Thursday Dec 10, 2026)
+// the second Maariv minyan is at 5:20 instead of 8:00. The notice shows until those nights pass.
+(function () {
+  var t0 = torontoToday(), first = Date.UTC(2026, 11, 6), last = Date.UTC(2026, 11, 10);
+  if (t0 > last) return;
+  var on = t0 >= first, note = "Chanukah: second Maariv at 5:20 instead of 8:00, Sunday Dec 6 to Thursday Dec 10.";
+  ["m2a", "m2b"].forEach(function (id) { if (on) $(id).textContent = "5:20"; });
+  ["chanA", "chanB"].forEach(function (id) { $(id).textContent = note; $(id).hidden = false; });
+})();
+
+// Date bar and the This Shabbos tile: fixed to today and the coming Shabbos.
+(function () {
+  var w = SHABBOS[sIdx];
+  $("topdate").textContent = hebDay.format(new Date(torontoToday() + DAY / 2));
+  $("parshaTop").textContent = "Parshas " + w.e;
+  $("hsParsha").textContent = "Parshas " + w.e + ", " + monthDay.format(new Date(w.ms)) + " and " + monthDay.format(new Date(w.ms + DAY));
+  $("hsCandles").textContent = w.c;
+  $("hsFriMincha").textContent = w.fm;
+  $("hsMincha").textContent = w.m;
+  $("hsMotzei").textContent = w.mv;
+})();
+
+// Tabs: one page at a time, chosen by the address hash.
+function route() {
+  var h = (location.hash || "#home").slice(1);
+  if (h === "history") h = "about";
+  if (!document.getElementById("p-" + h)) h = "home";
+  Array.prototype.forEach.call(document.querySelectorAll(".page"), function (p) { p.classList.toggle("on", p.id === "p-" + h); });
+  Array.prototype.forEach.call(document.querySelectorAll("#nav a"), function (a) {
+    if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
