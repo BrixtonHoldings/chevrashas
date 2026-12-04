@@ -46,6 +46,13 @@ h1, h2, h3 { font-family: var(--font-caps); font-weight: 400; letter-spacing: 0.
 /* Seasonal notice across the very top */
 .banner { background: #ffd23f; color: var(--ink); border-bottom: 3px solid var(--wine); text-align: center; padding: 0.55rem 1rem; font-size: 1.08rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.2rem 0.8rem; }
 .banner .heb { color: var(--wine); font-size: 1.25rem; }
+.banner .short { display: none; }
+@media (max-width: 699px) {
+  .banner { padding: 0.3rem 0.6rem; font-size: 0.9rem; line-height: 1.25; gap: 0 0.4rem; border-bottom-width: 2px; }
+  .banner .heb { display: none; }
+  .banner .long { display: none; }
+  .banner .short { display: inline; }
+}
 
 /* Date bar */
 .topbar { background: var(--ink); color: #eadfc4; font-family: var(--font-caps); letter-spacing: 0.08em; font-size: 0.9rem; }
@@ -245,7 +252,8 @@ nav a { font-size: 0.88rem; }
 <body>
 <div class="banner" id="chanBanner" role="status" hidden>
   <span class="heb" lang="he" dir="rtl">חנוכה</span>
-  <span><strong>Chanukah:</strong> the second Maariv minyan is at <strong>5:20 PM</strong> instead of 8:00, Sunday Dec 6 to Thursday Dec 10.</span>
+  <span class="long"><strong>Chanukah:</strong> the second Maariv minyan is at <strong>5:20 PM</strong> instead of 8:00, Sunday Dec 6 to Thursday Dec 10.</span>
+  <span class="short"><strong>Chanukah:</strong> 2nd Maariv at <strong>5:20 PM</strong>, not 8:00 (Dec 6 to 10)</span>
 </div>
 <div class="topbar"><div class="wrap">
   <div><span id="topdate"></span><span class="sep">|</span><span id="parshaTop"></span></div>
