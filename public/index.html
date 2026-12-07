@@ -238,6 +238,14 @@ nav a { font-size: 0.88rem; }
   .strip { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* Phones and tablets: centre the welcome block */
+@media (max-width: 859px) {
+  .hero .inner > div:first-child { text-align: center; }
+  .hero .emblem, .hero p { margin-left: auto; margin-right: auto; }
+  .cta { justify-content: center; }
+}
+.foot { text-align: center; }
+
 @media (min-width: 860px) {
   html { font-size: clamp(12.5px, 1.8vh, 17px); }
   .wrap { padding: 0 1.5rem; }
@@ -552,7 +560,7 @@ nav a { font-size: 0.88rem; }
 
 <footer class="foot"><div class="wrap">
   <div>Chevra Shas of Toronto</div>
-  <div>3545 Bathurst Street, Toronto, Ontario M6A 2C7</div>
+  <div>3545 Bathurst Street, Toronto, Ontario&nbsp;M6A&nbsp;2C7</div>
 </div></footer>
 
 <script>
@@ -619,6 +627,12 @@ var timeFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, hour: "numeric", 
 var longDay = new Intl.DateTimeFormat("en-CA", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric" });
 var shortDay = new Intl.DateTimeFormat("en-CA", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
 var hebDay = new Intl.DateTimeFormat("en-u-ca-hebrew", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
+// "26 Kislev 5787" on every browser (some add an era or reorder the parts).
+function hebDate(ms) {
+  var o = {};
+  hebDay.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
+  return o.day + " " + o.month + " " + (o.year || o.relatedYear || "");
+}
 var monthDay = new Intl.DateTimeFormat("en-CA", { timeZone: "UTC", month: "short", day: "numeric" });
 
 function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -685,7 +699,7 @@ function render() {
            '</div><div class="big">' + x[2] + "<small>" + x[3] + "</small></div></section>";
   }).join('<div class="vr" aria-hidden="true"></div>');
   $("daytext").textContent = longDay.format(new Date(selected)) + (selected === torontoToday() ? " (today)" : "");
-  $("hebdate").textContent = hebDay.format(new Date(selected + DAY / 2));
+  $("hebdate").textContent = hebDate(selected + DAY / 2);
   $("special").hidden = !t.special;
   $("special").textContent = t.special;
   $("date").value = iso(selected);
@@ -784,7 +798,7 @@ function daf(dayMs) {
 // Date bar and the This Shabbos tile: fixed to today and the coming Shabbos.
 (function () {
   var w = SHABBOS[sIdx];
-  $("topdate").textContent = hebDay.format(new Date(torontoToday() + DAY / 2));
+  $("topdate").textContent = hebDate(torontoToday() + DAY / 2);
   $("parshaTop").textContent = "Parshas " + w.e;
   $("hsParsha").textContent = "Parshas " + w.e + ", " + monthDay.format(new Date(w.ms)) + " and " + monthDay.format(new Date(w.ms + DAY));
   $("hsCandles").textContent = w.c;
