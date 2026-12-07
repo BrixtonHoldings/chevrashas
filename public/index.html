@@ -245,6 +245,16 @@ nav a { font-size: 0.88rem; }
   .cta { justify-content: center; }
 }
 .foot { text-align: center; }
+/* Phones: date bar and menu each stay on one line */
+@media (max-width: 699px) {
+  .topbar { font-size: 0.72rem; letter-spacing: 0.05em; }
+  .topbar .wrap { flex-wrap: nowrap; justify-content: center; white-space: nowrap; }
+  .topbar .sep { margin: 0 0.35rem; }
+  .topcontact { display: none; }
+  nav { flex-wrap: nowrap; gap: 0; }
+  nav a { font-size: 0.7rem; letter-spacing: 0.06em; padding: 0.2rem 0.32rem; }
+  nav a.btn { margin-left: 0.25rem; padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+}
 
 @media (min-width: 860px) {
   html { font-size: clamp(12.5px, 1.8vh, 17px); }
@@ -265,7 +275,7 @@ nav a { font-size: 0.88rem; }
 </div>
 <div class="topbar"><div class="wrap">
   <div><span id="topdate"></span><span class="sep">|</span><span id="parshaTop"></span></div>
-  <div><a href="#contact">Contact Us</a></div>
+  <div class="topcontact"><a href="#contact">Contact Us</a></div>
 </div></div>
 
 <header class="header"><div class="wrap">
