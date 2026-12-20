@@ -206,6 +206,8 @@ ul.founders { margin: 0; padding-left: 1.2rem; }
 .story .figrow { clear: both; }
 .story .fig.wide { margin: 1rem auto; max-width: 40rem; clear: both; }
 .story .fig.small { max-width: 15rem; margin-left: auto; margin-right: auto; }
+.story .fig.mid { max-width: 26rem; margin: 1rem auto; clear: both; }
+.story .fig a { display: block; cursor: zoom-in; }
 .archive { padding: 0 0 1.6rem; }
 .archive h2 { text-align: center; font-size: 1.25rem; display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.9rem; }
 .archive h2::before, .archive h2::after { content: ""; flex: 1; border-top: 3px double var(--ink); }
@@ -491,11 +493,11 @@ nav a { font-size: 0.88rem; }
       <figure class="fig right small clip"><img src="img/ozarover-report-1931.jpg" width="728" height="812" loading="lazy" alt=""><figcaption>Zhurnal, June 1931: “The Ozarover Rebbe visits the city.”</figcaption></figure>
       <p>In June 1931 the Ozarover Rebbe, Rabbi Moshe Yechiel Epstein, an einikel of the Chozeh of Lublin, came to town. He spent Shabbos parshas Korach with the chevra, davened with them and led his tischen in their beis medrash. The Zhurnal wrote it up, reporting that the Yidden of Toronto, and the Poilishe landsleit most of all, came to greet him.</p>
       <p>That August Reb Eliyahu Eisenberg gave the chevra a sefer Torah of its own, l'kavod his grandson's bar mitzvah.</p>
-      <div class="figrow three">
+      <div class="figrow">
         <figure class="fig  clip"><img src="img/ozarover-1931.jpg" width="1080" height="655" loading="lazy" alt=""><figcaption>Zhurnal, June 19, 1931: the Ozarover Rebbe to daven at the Chevra Shas beis medrash.</figcaption></figure>
         <figure class="fig  clip"><img src="img/sefer-torah-1931.jpg" width="1100" height="963" loading="lazy" alt=""><figcaption>Zhurnal, August 21, 1931: a new sefer Torah, signed “Chevra Shas of Toronto.”</figcaption></figure>
-        <figure class="fig  clip"><img src="img/beis-olam-1931.jpg" width="600" height="305" loading="lazy" alt=""><figcaption>Zhurnal, November 11, 1931: the chevra seeks a field for a beis olam.</figcaption></figure>
       </div>
+      <figure class="fig clip mid"><img src="img/beis-olam-1931.jpg" width="600" height="305" loading="lazy" alt=""><figcaption>Zhurnal, November 11, 1931: the chevra seeks a field for a beis olam.</figcaption></figure>
       <p>That November the chevra put a small notice in the paper saying it was looking to buy a field for a beis olam. That field is today the Chevra Shas section of Bathurst Lawn, where the chevra's families rest to this day.</p>
       <figure class="fig right small clip"><img src="img/shas-gift-1931.jpg" width="700" height="1159" loading="lazy" alt=""><figcaption>Zhurnal, November 25, 1931: a gift of Shas in honour of Rabbi Zimmerman.</figcaption></figure>
       <p>Later that month Beth Jacob celebrated the inauguration of its Rav, Rabbi Chaim Meir Zimmerman. At the simcha the well-known askanis Chana Dishe Lipsky gave the chevra a set of Shas, worth $75 in those days, l'kavod the Rav.</p>
@@ -829,6 +831,13 @@ function daf(dayMs) {
   $("bannerShort").innerHTML = "<strong>Fast today:</strong> Mincha <strong>" + sp.mincha + "</strong>, Maariv <strong>" + sp.maariv + "</strong>";
   $("dayBanner").hidden = false;
 })();
+
+// History pictures open full size when tapped.
+Array.prototype.forEach.call(document.querySelectorAll(".story .fig img"), function (img) {
+  var a = document.createElement("a");
+  a.href = img.getAttribute("src"); a.target = "_blank"; a.rel = "noopener"; a.title = "Open full size";
+  img.parentNode.insertBefore(a, img); a.appendChild(img);
+});
 
 // Date bar and the This Shabbos tile: fixed to today and the coming Shabbos.
 (function () {
