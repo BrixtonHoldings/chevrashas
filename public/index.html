@@ -268,10 +268,10 @@ nav a { font-size: 0.88rem; }
 </style>
 </head>
 <body>
-<div class="banner" id="chanBanner" role="status" hidden>
-  <span class="heb" lang="he" dir="rtl">חנוכה</span>
-  <span class="long"><strong>Chanukah:</strong> the second Maariv minyan is at <strong>5:20 PM</strong> instead of 8:00, Sunday Dec 6 to Thursday Dec 10.</span>
-  <span class="short"><strong>Chanukah:</strong> 2nd Maariv at <strong>5:20 PM</strong>, not 8:00 (Dec 6 to 10)</span>
+<div class="banner" id="dayBanner" role="status" hidden>
+  <span class="heb" lang="he" dir="rtl" id="bannerHeb"></span>
+  <span class="long" id="bannerLong"></span>
+  <span class="short" id="bannerShort"></span>
 </div>
 <div class="topbar"><div class="wrap">
   <div><span id="topdate"></span><span class="sep">|</span><span id="parshaTop"></span></div>
@@ -641,7 +641,8 @@ var hebDay = new Intl.DateTimeFormat("en-u-ca-hebrew", { timeZone: "UTC", day: "
 function hebDate(ms) {
   var o = {};
   hebDay.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
-  return o.day + " " + o.month + " " + (o.year || o.relatedYear || "");
+  var names = { Tevet: "Teves", Heshvan: "Cheshvan", Tishri: "Tishrei", Tamuz: "Tammuz" };
+  return o.day + " " + (names[o.month] || o.month) + " " + (o.year || o.relatedYear || "");
 }
 var monthDay = new Intl.DateTimeFormat("en-CA", { timeZone: "UTC", month: "short", day: "numeric" });
 
@@ -681,6 +682,12 @@ function shabbosFor(friMs) {
 var SHABBOS = PRINTED.map(function (w) { return shabbosFor(w.ms); })
   .concat(LATER.map(function (x) { return shabbosFor(isoToMs(x[2])); }));
 
+// Days with their own Mincha and Maariv (fast days and the like), by date. On these days the
+// usual shkiah-based Mincha and Maariv do not apply, and a banner shows across the top that day.
+var SPECIAL = {
+  "2026-12-20": { name: "Fast of Asara B'Teves", heb: "צום עשרה בטבת", mincha: "4:25", maariv: "5:15" }
+};
+
 // The davening of one calendar day.
 function times(dayMs) {
   var dow = new Date(dayMs).getUTCDay(), w;
@@ -695,7 +702,9 @@ function times(dayMs) {
       items: [["Shacharis", "שחרית", "9:00", "AM"], ["Mincha", "מנחה", w.m, "PM"], ["Maariv", "מעריב", w.mv, "PM"]] };
   }
   var sh = dow === 0 ? "8:00" : "7:45", mi = shkiah(dayMs) - 10 * MIN, mincha = clock(mi), maariv = clock(mi + 13 * MIN);
-  return { shach: sh, mincha: mincha, maariv: maariv, special: "",
+  var sp = SPECIAL[iso(dayMs)];
+  if (sp) { mincha = sp.mincha; maariv = sp.maariv; }
+  return { shach: sh, mincha: mincha, maariv: maariv, special: sp ? sp.name : "",
     items: [["Shacharis", "שחרית", sh, "AM"], ["Mincha", "מנחה", mincha, "PM"], ["Maariv", "מעריב", maariv, "PM"]] };
 }
 
@@ -794,15 +803,15 @@ function daf(dayMs) {
   $("dafToday2").innerHTML = html;
 })();
 
-// Chanukah 5787: on the weekday nights of Chanukah (Sunday Dec 6 to Thursday Dec 10, 2026)
-// the second Maariv minyan is at 5:20 instead of 8:00. The notice shows until those nights pass.
+// Banner across the top on a day with its own times.
 (function () {
-  var t0 = torontoToday(), first = Date.UTC(2026, 11, 6), last = Date.UTC(2026, 11, 10);
-  if (t0 > last) return;
-  var on = t0 >= first, note = "Chanukah: second Maariv at 5:20 instead of 8:00, Sunday Dec 6 to Thursday Dec 10.";
-  ["m2a", "m2b"].forEach(function (id) { if (on) $(id).textContent = "5:20"; });
-  $("chanB").textContent = note; $("chanB").hidden = false;
-  $("chanBanner").hidden = false;
+  var sp = SPECIAL[iso(torontoToday())];
+  if (!sp) return;
+  $("bannerHeb").textContent = sp.heb;
+  $("bannerLong").innerHTML = "<strong>" + sp.name + ", today:</strong> Mincha <strong>" + sp.mincha + " PM</strong>, Maariv <strong>" +
+    sp.maariv + " PM</strong>. No regular Mincha and Maariv.";
+  $("bannerShort").innerHTML = "<strong>Fast today:</strong> Mincha <strong>" + sp.mincha + "</strong>, Maariv <strong>" + sp.maariv + "</strong>";
+  $("dayBanner").hidden = false;
 })();
 
 // Date bar and the This Shabbos tile: fixed to today and the coming Shabbos.
