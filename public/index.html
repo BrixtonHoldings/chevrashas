@@ -685,7 +685,7 @@ var SHABBOS = PRINTED.map(function (w) { return shabbosFor(w.ms); })
 // Days with their own Mincha and Maariv (fast days and the like), by date. On these days the
 // usual shkiah-based Mincha and Maariv do not apply, and a banner shows across the top that day.
 var SPECIAL = {
-  "2026-12-20": { name: "Fast of Asara B'Teves", heb: "צום עשרה בטבת", mincha: "4:25", maariv: "5:15" }
+  "2026-12-20": { name: "Fast of Asara B'Teves", heb: "צום עשרה בטבת", mincha: "4:25", maariv: "5:15", noSecond: true }
 };
 
 // The davening of one calendar day.
@@ -809,7 +809,11 @@ function daf(dayMs) {
   if (!sp) return;
   $("bannerHeb").textContent = sp.heb;
   $("bannerLong").innerHTML = "<strong>" + sp.name + ", today:</strong> Mincha <strong>" + sp.mincha + " PM</strong>, Maariv <strong>" +
-    sp.maariv + " PM</strong>. No regular Mincha and Maariv.";
+    sp.maariv + " PM</strong>. No regular Mincha and Maariv" + (sp.noSecond ? ", and no 8:00 Maariv tonight." : ".");
+  if (sp.noSecond) {
+    $("m2a").textContent = "Off"; $("m2b").textContent = "Not today";
+    $("chanB").textContent = sp.name + ": no second Maariv minyan tonight."; $("chanB").hidden = false;
+  }
   $("bannerShort").innerHTML = "<strong>Fast today:</strong> Mincha <strong>" + sp.mincha + "</strong>, Maariv <strong>" + sp.maariv + "</strong>";
   $("dayBanner").hidden = false;
 })();
