@@ -268,6 +268,8 @@ nav a { font-size: 0.88rem; }
 .cards .wrap { display: grid; gap: 0.9rem; grid-template-columns: minmax(0, 1fr); }
 .card { background: var(--paper-light); border: 1px solid var(--ink); border-top: 3px double var(--ink); padding: 0.7rem 0.95rem 0.8rem; min-width: 0; }
 .card.shab { border-top: 5px solid var(--ink); }
+.cardhead { text-align: center; }
+.card .cardhead h3 { display: block; text-align: center; font-family: var(--font-heb); font-weight: 700; font-size: 1.5rem; letter-spacing: 0; line-height: 1.2; }
 .card h3 { font-size: 1.25rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
 .card h3 .heb { color: var(--wine); font-size: 1.3rem; }
 .card .sub { color: var(--faded); font-size: 0.86rem; }
@@ -414,9 +416,11 @@ nav a { font-size: 0.88rem; }
 
   <section class="cards"><div class="wrap">
     <div class="card">
-      <div class="eyebrow">Today</div>
-      <h3>Davening</h3>
-      <div class="sub" id="dvDate"></div>
+      <div class="cardhead">
+        <div class="eyebrow">Today</div>
+        <h3 class="heb" lang="he" dir="rtl">זמני תפילה</h3>
+        <div class="sub" id="dvDate"></div>
+      </div>
       <ul class="rows" id="dvToday"></ul>
       <div class="subhead he"><span>שיעורי דף היומי</span><span>In Yiddish</span></div>
       <ul class="rows" id="dvShiurim"></ul>
