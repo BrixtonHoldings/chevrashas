@@ -277,6 +277,9 @@ nav a { font-size: 0.88rem; }
 .subhead.he { display: flex; justify-content: space-between; direction: rtl; font-family: var(--font-heb); font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: var(--wine); }
 .subhead.he span + span { font-family: var(--font-caps); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); direction: ltr; }
 .nm-name { direction: rtl; }
+.hero h1.heb { font-family: var(--font-heb); font-weight: 700; letter-spacing: 0; direction: rtl; }
+@media (min-width: 860px) { .hero h1.heb { text-align: left; font-size: 3.3rem; line-height: 1.1; } }
+@media (max-width: 699px) { .hero h1.heb { font-size: 1.8rem; } }
 .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; padding: 0.12rem 0; border-bottom: 1px dotted var(--faded); }
 .rows li:last-child { border-bottom: 0; }
 .rows li b { font-family: var(--font-display); font-weight: 700; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
@@ -394,7 +397,7 @@ nav a { font-size: 0.88rem; }
   <section class="hero"><div class="wrap"><div class="inner">
     <div>
       <img class="emblem" src="img/emblem-light.png" width="863" height="279" alt="One hundred years, 5687 to 5787">
-      <h1>Welcome to Chevra Shas</h1>
+      <h1 class="heb" lang="he" dir="rtl">ברוכים הבאים</h1>
       <p>Davening and learning every day of the year at 3545 Bathurst Street, in a shul now entering its hundredth year.</p>
       <div class="cta">
         <a class="btn solid" href="#times">This week's schedule</a>
