@@ -269,6 +269,9 @@ nav a { font-size: 0.88rem; }
 .card { background: var(--paper-light); border: 1px solid var(--ink); border-top: 3px double var(--ink); padding: 0.7rem 0.95rem 0.8rem; min-width: 0; }
 .card.shab { border-top: 5px solid var(--ink); }
 .cardhead { text-align: center; }
+.cardhead.divided { margin-top: 0.5rem; padding-top: 0.35rem; border-top: 3px double var(--ink); }
+.cardhead .why .tip { text-align: left; left: 50%; transform: translateX(-50%); }
+@media (max-width: 699px) { .cardhead .why .tip { transform: none; left: 0.9rem; right: 0.9rem; } }
 .card .cardhead h3 { display: block; text-align: center; font-family: var(--font-heb); font-weight: 700; font-size: 1.5rem; letter-spacing: 0; line-height: 1.2; }
 .card h3 { font-size: 1.25rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
 .card h3 .heb { color: var(--wine); font-size: 1.3rem; }
@@ -422,15 +425,19 @@ nav a { font-size: 0.88rem; }
         <div class="sub" id="dvDate"></div>
       </div>
       <ul class="rows" id="dvToday"></ul>
-      <div class="subhead he"><span>שיעורי דף היומי</span><span>In Yiddish</span></div>
+      <div class="cardhead divided">
+        <h3 class="heb" lang="he" dir="rtl">שיעורי דף היומי</h3>
+      </div>
       <ul class="rows" id="dvShiurim"></ul>
       <div class="subhead he" id="dvTomHead"></div>
       <ul class="rows" id="dvTomorrow"></ul>
     </div>
     <div class="card">
+      <div class="cardhead">
       <div class="eyebrow">Today</div>
-      <h3>Zmanim</h3>
+      <h3 class="heb" lang="he" dir="rtl">זמנים</h3>
       <div class="sub"><span class="why" style="margin-left:0" tabindex="0" role="button" aria-label="How the zmanim are calculated"><span class="i" aria-hidden="true">i</span><span class="heb" lang="he" dir="rtl">מהיכי תיתי?</span><span class="tip" role="tooltip"><b lang="he">עלות השחר:</b> when the sun is 16.1° below the eastern horizon.<br><b lang="he">צאת הכוכבים:</b> when the sun is 7.5° below the western horizon.<br><b lang="he">גר״א:</b> the day runs from netz to shkiah.<br><b lang="he">מג״א:</b> the day runs from alos to nightfall at 16.1°.</span></span></div>
+      </div>
       <ul class="rows" id="zmToday"></ul>
     </div>
     <div class="card shab">
