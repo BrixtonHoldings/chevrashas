@@ -256,6 +256,39 @@ nav a { font-size: 0.88rem; }
 }
 .foot { text-align: center; }
 .lede .heb { font-style: normal; white-space: nowrap; }
+/* Home: next-minyan card and the three cards under it */
+.nextcard { background: var(--paper-light); color: var(--ink); border: 3px double var(--ink); border-top: 5px solid var(--brass); padding: 0.9rem 1.2rem 1rem; }
+.nextcard .eyebrow, .card .eyebrow { font-family: var(--font-caps); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; font-size: 0.76rem; color: var(--wine); }
+.nm-name { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; margin-top: 0.15rem; }
+.nm-time { font-family: var(--font-display); font-weight: 700; font-size: 3.2rem; line-height: 1.05; font-variant-numeric: lining-nums; }
+.nm-time small { font-size: 1rem; font-weight: 600; margin-left: 0.35rem; text-transform: lowercase; letter-spacing: 0; }
+.nm-left { font-family: var(--font-caps); font-weight: 700; color: var(--wine); font-size: 0.95rem; }
+.cards { padding: 0.8rem 0 0.2rem; }
+@media (min-width: 860px) { .hero .emblem { height: 3.3rem; } .hero h1 { margin: 0.1rem 0 0.2rem; } .hero p { margin-bottom: 0.6rem; } .nextcard { padding: 0.6rem 1.1rem 0.7rem; } .nm-time { font-size: 2.9rem; } }
+.cards .wrap { display: grid; gap: 0.9rem; grid-template-columns: minmax(0, 1fr); }
+.card { background: var(--paper-light); border: 1px solid var(--ink); border-top: 3px double var(--ink); padding: 0.7rem 0.95rem 0.8rem; min-width: 0; }
+.card.shab { border-top: 5px solid var(--ink); }
+.card h3 { font-size: 1.25rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
+.card h3 .heb { color: var(--wine); font-size: 1.3rem; }
+.card .sub { color: var(--faded); font-size: 0.86rem; }
+.card .subhead, .panel .subhead { font-family: var(--font-caps); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; font-size: 0.72rem; margin: 0.55rem 0 0; color: var(--ink); }
+.rows { list-style: none; margin: 0.15rem 0 0; padding: 0; }
+.rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; padding: 0.19rem 0; border-bottom: 1px dotted var(--faded); }
+.rows li:last-child { border-bottom: 0; }
+.rows li b { font-family: var(--font-display); font-weight: 700; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.rows li.past { opacity: 0.45; }
+.rows li.next { background: rgba(176, 138, 60, 0.28); margin: 0 -0.5rem; padding-left: 0.5rem; padding-right: 0.5rem; border-bottom-color: transparent; font-weight: 600; }
+.rows li.next b { color: var(--wine); }
+.notebox { border-left: 3px solid var(--brass); background: rgba(176, 138, 60, 0.16); padding: 0.3rem 0.6rem; margin-top: 0.45rem; font-size: 0.9rem; }
+.tiles.two-up .wrap { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+@media (min-width: 860px) {
+  .cards .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .tiles.two-up .wrap { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 699px) {
+  .nextcard { padding: 0.55rem 0.9rem 0.6rem; text-align: center; }
+  .nm-time { font-size: 2.6rem; }
+}
 /* Next minyan line in the Today's Davening card */
 .nextm { font-family: var(--font-caps); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em; margin: 0.25rem auto 0.1rem; padding: 0.12rem 0.7rem; display: inline-block; background: var(--ink); color: var(--paper-light); }
 .nextm b { color: #ffd23f; font-weight: 700; }
@@ -312,7 +345,7 @@ nav a { font-size: 0.88rem; }
 @media (min-width: 860px) {
   html { font-size: clamp(12.5px, 1.8vh, 17px); }
   .wrap { padding: 0 1.5rem; }
-  .hero .inner { grid-template-columns: minmax(0, 1fr) 25rem; gap: 2.5rem; padding: 1.3rem 2.2rem; }
+  .hero .inner { grid-template-columns: minmax(0, 1fr) 22rem; gap: 2.5rem; padding: 0.8rem 2.2rem; align-items: center; }
   .tiles .wrap { grid-template-columns: repeat(4, 1fr); }
   .two { grid-template-columns: 1fr 1fr; }
   .wrap.body { padding: 1.3rem 1.5rem 2rem; }
@@ -351,51 +384,47 @@ nav a { font-size: 0.88rem; }
       <h1>Welcome to Chevra Shas</h1>
       <p>Davening and learning every day of the year at 3545 Bathurst Street, in a shul now entering its hundredth year.</p>
       <div class="cta">
-        <a class="btn solid" href="#times">Davening Times</a>
-        <a class="btn light" href="#about">Our Story</a>
+        <a class="btn solid" href="#times">This week's schedule</a>
+        <a class="btn light" href="#chart">Print the chart</a>
       </div>
     </div>
-    <aside class="today" aria-live="polite">
-      <h2>Today's Davening</h2>
-      <div class="daytext" id="daytext"></div>
-      <div class="hebdate" id="hebdate"></div>
-      <div class="special" id="special" hidden></div>
-      <div class="nextm" id="nextm" hidden></div>
-      <div class="pair" id="todayTimes"></div>
-      <div class="controls">
-        <button type="button" id="prev" aria-label="Previous day">‹</button>
-        <input type="date" id="date" aria-label="Date">
-        <button type="button" id="next" aria-label="Next day">›</button>
-        <button type="button" id="today" class="today-btn">Today</button>
-      </div>
+    <aside class="nextcard" aria-live="polite">
+      <div class="eyebrow">Next minyan</div>
+      <div class="nm-name" id="nmName"></div>
+      <div class="nm-time"><span id="nmTime"></span><small id="nmAp"></small></div>
+      <div class="nm-left" id="nmLeft"></div>
     </aside>
   </div></div></section>
 
-  <section class="tiles"><div class="wrap">
-    <div class="tile">
-      <span class="tag" lang="he" dir="rtl" aria-hidden="true">חול</span><h3>Weekday Minyanim</h3>
-      <div class="sub">Every day of the week</div>
-      <dl>
-        <dt>Shacharis</dt><dd>7:45</dd>
-        <dt>Shacharis, Sunday</dt><dd>8:00</dd>
-        <dt>Maariv, second minyan</dt><dd id="m2a">8:00</dd>
-      </dl>
-      <p class="chan" id="chanA" hidden></p>
-      <p class="sub">Mincha ten minutes before shkiah, then Maariv.</p>
-      <a class="more" href="#times">All davening times</a>
+  <section class="cards"><div class="wrap">
+    <div class="card">
+      <div class="eyebrow">Today</div>
+      <h3>Davening</h3>
+      <div class="sub" id="dvDate"></div>
+      <ul class="rows" id="dvToday"></ul>
+      <div class="subhead">Daf Yomi shiurim</div>
+      <ul class="rows" id="dvShiurim"></ul>
+      <div class="subhead" id="dvTomHead"></div>
+      <ul class="rows" id="dvTomorrow"></ul>
     </div>
-    <div class="tile">
-      <span class="tag" lang="he" dir="rtl" aria-hidden="true">שבת</span><h3>This Shabbos</h3>
-      <div class="sub" id="hsParsha"></div>
-      <dl>
-        <dt>Candle lighting</dt><dd id="hsCandles"></dd>
-        <dt>Mincha, Erev Shabbos</dt><dd id="hsFriMincha"></dd>
-        <dt>Shacharis</dt><dd>9:00</dd>
-        <dt>Mincha</dt><dd id="hsMincha"></dd>
-        <dt>Maariv, Motzei Shabbos</dt><dd id="hsMotzei"></dd>
-      </dl>
-      <a class="more" href="#times">Full Shabbos schedule</a>
+    <div class="card">
+      <div class="eyebrow">Today</div>
+      <h3>Zmanim</h3>
+      <div class="sub">3545 Bathurst Street, by the shul's cheshbon</div>
+      <ul class="rows" id="zmToday"></ul>
     </div>
+    <div class="card shab">
+      <div class="eyebrow">This Shabbos</div>
+      <h3><span id="shName"></span> <span class="heb" lang="he" dir="rtl" id="shHeb"></span></h3>
+      <div class="subhead" id="shFriHead"></div>
+      <ul class="rows" id="shFri"></ul>
+      <div class="subhead" id="shSatHead"></div>
+      <ul class="rows" id="shSat"></ul>
+      <div id="shNotes"></div>
+    </div>
+  </div></section>
+
+  <section class="tiles two-up"><div class="wrap">
     <div class="tile">
       <span class="tag" lang="he" dir="rtl" aria-hidden="true">דף היומי</span><h3>Daf Yomi</h3>
       <div class="sub">Two shiurim daily, in Yiddish</div>
@@ -440,14 +469,23 @@ nav a { font-size: 0.88rem; }
           <p class="chan" id="chanB" hidden></p>
         </section>
         <section class="panel">
-          <h2>The Next Seven Days</h2>
+          <h2>Seven Days From <span id="daytext"></span></h2>
+          <div class="hebdate" id="hebdate"></div>
+          <div class="special" id="special" hidden></div>
+          <div class="controls" style="margin:0.5rem 0 0.6rem">
+            <button type="button" id="prev" aria-label="Previous day">‹</button>
+            <input type="date" id="date" aria-label="Date">
+            <button type="button" id="next" aria-label="Next day">›</button>
+            <button type="button" id="today" class="today-btn">Today</button>
+          </div>
           <table>
             <thead><tr><th>Day</th><th>Shacharis</th><th>Mincha</th><th>Maariv</th></tr></thead>
             <tbody id="week"></tbody>
           </table>
-          <p class="hint">Starts from the date chosen on the Home page.</p>
+          <p class="hint">Pick any date to see its week and its zmanim.</p>
         </section>
       </div>
+      <div class="stack">
       <section class="panel">
         <h2>Shabbos <span class="heb" lang="he" dir="rtl">זמני תפילה לשבת תשפ״ז</span></h2>
         <div class="pick">
@@ -458,6 +496,13 @@ nav a { font-size: 0.88rem; }
         <div class="daytext" id="sdate" style="text-align:center"></div>
         <dl class="times" id="stimes"></dl>
       </section>
+      <section class="panel">
+          <h2>Zmanim <span class="heb" lang="he" dir="rtl">זמני היום</span></h2>
+          <div class="daytext" id="zmDayText"></div>
+          <ul class="rows" id="zmDay"></ul>
+          <p class="hint">Alos at 16.1°, tzeis at 7.5°. Worked out for the shul's address; allow a minute or two either way.</p>
+      </section>
+      </div>
     </div>
 
     <section class="panel">
@@ -692,7 +737,7 @@ nav a { font-size: 0.88rem; }
 
 <script>
 // NOAA solar position. Returns sunset as minutes after 00:00 UTC of the given date.
-function sunsetUtcMinutes(y, m, d, lat, lon) {
+function sunsetUtcMinutes(y, m, d, lat, lon, zenith, rising) {
   var rad = Math.PI / 180;
   var jd0 = Date.UTC(y, m - 1, d) / 86400000 + 2440587.5;
   function solve(minutes) {
@@ -712,12 +757,12 @@ function sunsetUtcMinutes(y, m, d, lat, lon) {
     var eq = 4 / rad * (yy * Math.sin(2 * L0 * rad) - 2 * e * Math.sin(M * rad) +
              4 * e * yy * Math.sin(M * rad) * Math.cos(2 * L0 * rad) -
              0.5 * yy * yy * Math.sin(4 * L0 * rad) - 1.25 * e * e * Math.sin(2 * M * rad));
-    var cosH = Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(decl)) -
+    var cosH = Math.cos((zenith || 90.833) * rad) / (Math.cos(lat * rad) * Math.cos(decl)) -
                Math.tan(lat * rad) * Math.tan(decl);
     var H = Math.acos(cosH) / rad;
-    return 720 - 4 * (lon - H) - eq;
+    return 720 - 4 * (lon + (rising ? H : -H)) - eq;
   }
-  var t = solve(720);
+  var t = solve(rising ? 360 : 1080);
   t = solve(t);
   return solve(t);
 }
@@ -878,35 +923,70 @@ var dowShort = ["Sun.", "Mon.", "Tue.", "Wed.", "Thu.", "Fri.", "Shabbos"];
 // ---- Next minyan, for the Today's Davening card ----
 var nowFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, hour: "numeric", minute: "numeric", hourCycle: "h23" });
 function minutesOf(t, ap) { var a = t.split(":"), h = +a[0] % 12; return (ap === "PM" ? h + 12 : h) * 60 + +a[1]; }
-function nextMinyan() {
+// The minyanim of one day, in order, with minutes after midnight.
+function minyanim(dayMs) {
+  var dow = new Date(dayMs).getUTCDay(), sp = SPECIAL[iso(dayMs)];
+  var list = times(dayMs).items.map(function (x) { return { n: x[0], t: x[2], ap: x[3], m: minutesOf(x[2], x[3]), info: x[0] === "Candle Lighting" }; });
+  if (dow <= 4 && !(sp && sp.noSecond)) list.push({ n: "Maariv, second minyan", t: "8:00", ap: "PM", m: 20 * 60 });
+  return list;
+}
+function nowMinutes() {
   var o = {}; nowFmt.formatToParts(new Date()).forEach(function (p) { o[p.type] = +p.value; });
-  var now = o.hour * 60 + o.minute, t0 = torontoToday(), dow = new Date(t0).getUTCDay(), sp = SPECIAL[iso(t0)];
-  var list = times(t0).items.filter(function (x) { return x[0] !== "Candle Lighting"; })
-    .map(function (x) { return { n: x[0], t: x[2], ap: x[3], m: minutesOf(x[2], x[3]) }; });
-  if (dow <= 4 && !(sp && sp.noSecond)) list.push({ n: "Second Maariv", t: "8:00", ap: "PM", m: 20 * 60 });
-  for (var i = 0; i < list.length; i++) {
-    if (list[i].m >= now) {
-      var left = list[i].m - now;
-      return "Next minyan: <b>" + list[i].n + " " + list[i].t + " " + list[i].ap + "</b>" +
-        (left === 0 ? ", now" : left <= 90 ? ", in " + left + " min" : "");
-    }
-  }
-  var tm = times(t0 + DAY).items[0];
-  return "Next minyan: <b>Shacharis " + tm[2] + " AM</b>, tomorrow";
+  return o.hour * 60 + o.minute;
+}
+function span(n) { return n >= 60 ? Math.floor(n / 60) + " hr " + (n % 60 ? (n % 60) + " min" : "") : n + " min"; }
+
+// The zmanim of one day at the shul: alos at 16.1 degrees, tzeis at 7.5 degrees.
+function zmanim(dayMs) {
+  var d = new Date(dayMs), y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, dd = d.getUTCDate();
+  function sun(z, rising) { return sunsetUtcMinutes(y, mo, dd, LAT, LON, z, rising); }
+  var sr = sun(90.833, true), ss = sun(90.833, false), alos = sun(106.1, true), tz = sun(97.5, false), tzMA = sun(106.1, false);
+  var h = (ss - sr) / 12, hMA = (tzMA - alos) / 12, noon = (sr + ss) / 2;
+  function at(min, how) { return dayMs + Math[how || "floor"](min) * MIN; }
+  return [
+    ["Alos hashachar (16.1°)", at(alos, "round")], ["Netz hachamah", at(sr, "round")],
+    ["Sof zman Shema (Magen Avraham)", at(alos + 3 * hMA)], ["Sof zman Shema (Gra)", at(sr + 3 * h)],
+    ["Sof zman Tefillah (Gra)", at(sr + 4 * h)], ["Chatzos", at(noon, "round")], ["Mincha gedolah", at(noon + h / 2, "round")],
+    ["Plag hamincha", at(ss - 1.25 * h)], ["Shkiah", at(ss)], ["Tzeis, 3 stars (7.5°)", at(tz, "ceil")]
+  ];
+}
+function rowsHtml(list, now) {
+  var nextDone = false;
+  return list.map(function (x) {
+    var cls = "";
+    if (now !== undefined) { if (x.m < now) cls = "past"; else if (!nextDone) { cls = "next"; nextDone = true; } }
+    return "<li" + (cls ? ' class="' + cls + '"' : "") + "><span>" + x.n + "</span><b>" + x.t + "</b></li>";
+  }).join("");
+}
+function zmList(dayMs) {
+  return zmanim(dayMs).map(function (z) {
+    var o = {}; nowFmt.formatToParts(new Date(z[1])).forEach(function (p) { o[p.type] = +p.value; });
+    return { n: z[0], t: clock(z[1]), m: o.hour * 60 + o.minute };
+  });
+}
+
+// Home: next minyan, today's davening and zmanim. Runs again every half minute.
+function home() {
+  var t0 = torontoToday(), now = nowMinutes(), list = minyanim(t0), nx = null, tm = minyanim(t0 + DAY), sp = SPECIAL[iso(t0)], t = times(t0);
+  list.forEach(function (x) { if (!nx && !x.info && x.m >= now) nx = x; });
+  if (nx) { $("nmLeft").textContent = nx.m === now ? "now" : "in " + span(nx.m - now); }
+  else { nx = tm[0]; $("nmLeft").textContent = "tomorrow morning"; }
+  $("nmName").textContent = nx.n; $("nmTime").textContent = nx.t; $("nmAp").textContent = nx.ap;
+  $("dvDate").textContent = longDay.format(new Date(t0)) + (t.special ? " · " + t.special : "");
+  $("dvToday").innerHTML = rowsHtml(list, now) + (sp && sp.noSecond ? '<li class="past"><span>Maariv, second minyan</span><b>Not today</b></li>' : "");
+  $("dvShiurim").innerHTML = rowsHtml([{ n: "Morning, Rabbi Margulies", t: "8:45", m: 525 }, { n: "Evening, Rabbi Mandel", t: "7:00", m: 1140 }])
+    .replace(/<li>/g, function () { return "<li>"; });
+  $("dvTomHead").textContent = "Tomorrow · " + longDay.format(new Date(t0 + DAY)).split(",")[0];
+  $("dvTomorrow").innerHTML = rowsHtml(tm.filter(function (x) { return x.n.indexOf("second") < 0; }));
+  $("zmToday").innerHTML = rowsHtml(zmList(t0), now);
 }
 
 function render() {
   var t = times(selected);
-  $("todayTimes").innerHTML = t.items.map(function (x) {
-    return '<section><div class="heb" lang="he" dir="rtl">' + x[1] + '</div><div class="label">' + x[0] +
-           '</div><div class="big">' + x[2] + "<small>" + x[3] + "</small></div></section>";
-  }).join('<div class="vr" aria-hidden="true"></div>');
-  $("daytext").textContent = longDay.format(new Date(selected)) + (selected === torontoToday() ? " (today)" : "");
+  $("daytext").textContent = shortDay.format(new Date(selected)) + (selected === torontoToday() ? " (today)" : "");
   $("hebdate").textContent = hebDate(selected + DAY / 2);
   $("special").hidden = !t.special;
   $("special").textContent = t.special;
-  $("nextm").hidden = selected !== torontoToday();
-  if (selected === torontoToday()) $("nextm").innerHTML = nextMinyan();
   $("date").value = iso(selected);
   var rows = "";
   for (var i = 0; i < 7; i++) {
@@ -915,6 +995,8 @@ function render() {
             "</td><td>" + w.mincha + "</td><td>" + (w.maariv || "–") + "</td></tr>";
   }
   $("week").innerHTML = rows;
+  $("zmDayText").textContent = longDay.format(new Date(selected));
+  $("zmDay").innerHTML = rowsHtml(zmList(selected));
 }
 
 // Shabbos section: open on the coming Shabbos, or the last one listed.
@@ -997,7 +1079,7 @@ function daf(dayMs) {
   $("bannerLong").innerHTML = "<strong>" + sp.name + ", today:</strong> Mincha <strong>" + sp.mincha + " PM</strong>, Maariv <strong>" +
     sp.maariv + " PM</strong>. No regular Mincha and Maariv" + (sp.noSecond ? ", and no 8:00 Maariv tonight." : ".");
   if (sp.noSecond) {
-    $("m2a").textContent = "Off"; $("m2b").textContent = "Not today";
+    $("m2b").textContent = "Not today";
     $("chanB").textContent = sp.name + ": no second Maariv minyan tonight."; $("chanB").hidden = false;
   }
   $("bannerShort").innerHTML = "<strong>Fast today:</strong> Mincha <strong>" + sp.mincha + "</strong>, Maariv <strong>" + sp.maariv + "</strong>";
@@ -1005,7 +1087,8 @@ function daf(dayMs) {
 })();
 
 // Keep the next-minyan line current while the page stays open.
-setInterval(function () { if (selected === torontoToday()) $("nextm").innerHTML = nextMinyan(); }, 30000);
+home();
+setInterval(home, 30000);
 
 // Coming up: every Shabbos and special day of the next four weeks.
 (function () {
@@ -1078,11 +1161,20 @@ Array.prototype.forEach.call(document.querySelectorAll(".story .fig img"), funct
   var w = SHABBOS[sIdx];
   $("topdate").textContent = hebDate(torontoToday() + DAY / 2);
   $("parshaTop").textContent = "Parshas " + w.e;
-  $("hsParsha").textContent = "Parshas " + w.e + ", " + monthDay.format(new Date(w.ms)) + " and " + monthDay.format(new Date(w.ms + DAY));
-  $("hsCandles").textContent = w.c;
-  $("hsFriMincha").textContent = w.fm;
-  $("hsMincha").textContent = w.m;
-  $("hsMotzei").textContent = w.mv;
+  var fri = w.ms, sat = w.ms + DAY, notes = [];
+  $("shName").textContent = "Parshas " + w.e; $("shHeb").textContent = w.p;
+  $("shFriHead").textContent = "Erev Shabbos · " + monthDay.format(new Date(fri));
+  $("shFri").innerHTML = rowsHtml([{ n: "Candle lighting", t: w.c }, { n: "Mincha", t: w.fm }]);
+  $("shSatHead").textContent = "Shabbos · " + monthDay.format(new Date(sat));
+  $("shSat").innerHTML = rowsHtml([{ n: "Shacharis", t: "9:00" }, { n: "Mincha", t: w.m }, { n: "Maariv, Motzei Shabbos", t: w.mv }, { n: "Rabbeinu Tam", t: w.rt }]);
+  events(sat).forEach(function (n) {
+    var m = /^Mevorchim (.*)$/.exec(n), days = [];
+    if (m) {
+      for (var k = 1; k <= 8; k++) { if (events(sat + k * DAY).indexOf("Rosh Chodesh " + m[1]) >= 0) days.push(longDay.format(new Date(sat + k * DAY)).split(",")[0].replace("Saturday", "Shabbos")); }
+      notes.push("Shabbos Mevorchim. Rosh Chodesh " + m[1] + ": " + days.join(" and ") + ".");
+    } else notes.push(n + ".");
+  });
+  $("shNotes").innerHTML = notes.map(function (n) { return '<div class="notebox">' + n + "</div>"; }).join("");
 })();
 
 // Tabs: one page at a time, chosen by the address hash.
