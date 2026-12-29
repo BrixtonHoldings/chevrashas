@@ -252,7 +252,9 @@ nav a { font-size: 0.88rem; }
   .hero .inner { gap: 0.6rem; padding: 0.9rem 0.9rem 1rem; }
   .hero .emblem { height: 2.6rem; margin-bottom: 0.1rem; }
   .hero h1 { font-size: 1.45rem; margin: 0.1rem 0 0; white-space: nowrap; }
-  .hero p, .hero .cta { display: none; }
+  .hero p, .hero .cta .solid { display: none; }
+  .hero .cta { margin-top: 0.3rem; }
+  .hero .cta .btn { font-size: 0.72rem; padding: 0.22rem 0.7rem; }
 }
 .foot { text-align: center; }
 .lede .heb { font-style: normal; white-space: nowrap; }
@@ -406,7 +408,7 @@ nav a { font-size: 0.88rem; }
       <p>Davening and learning every day of the year at 3545 Bathurst Street, in a shul now entering its hundredth year.</p>
       <div class="cta">
         <a class="btn solid" href="#times">This week's schedule</a>
-        <a class="btn light" href="#chart">Print the chart</a>
+        <a class="btn light" id="homePdf" href="#chart">Print the chart (PDF)</a>
       </div>
     </div>
     <aside class="nextcard" aria-live="polite">
@@ -1153,7 +1155,10 @@ var CHARTS = [
   if (c) rows = SHABBOS.filter(function (w) { return w.ms >= isoToMs(c.from) && w.ms <= isoToMs(c.to); });
   else { rows = SHABBOS.filter(function (w) { return w.ms + DAY >= t0; }).slice(0, 12); c = { heb: "לוח זמנים", en: "Zmanim, 5787", pdf: "" }; }
   $("chartHeb").textContent = c.heb; $("chartEn").textContent = c.en;
-  if (c.pdf) { $("chartPdf").href = c.pdf; $("chartPdf").hidden = false; }
+  if (c.pdf) {
+    $("chartPdf").href = c.pdf; $("chartPdf").hidden = false;
+    $("homePdf").href = c.pdf; $("homePdf").setAttribute("download", "");
+  }
   $("chartRows").innerHTML = rows.map(function (w) {
     var lo = null, hi = null, notes = [], d, e;
     for (var k = 5; k >= 1; k--) { d = times(w.ms - k * DAY).mincha; if (!lo) lo = d; hi = d; }
