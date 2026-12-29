@@ -301,6 +301,30 @@ nav a { font-size: 0.88rem; }
   .nextcard { padding: 0.55rem 0.9rem 0.6rem; text-align: center; }
   .nm-time { font-size: 2.6rem; }
 }
+/* Memorial board: bronze plaques on wood */
+.yz { padding: 0.6rem 0 0.4rem; }
+.yz h2 { text-align: center; font-family: var(--font-heb); font-weight: 700; font-size: 1.6rem; letter-spacing: 0; margin-bottom: 0.5rem; }
+.yz .more { display: block; text-align: center; margin-top: 0.5rem; font-family: var(--font-caps); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.board { display: grid; gap: 0.45rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); padding: 0.75rem; border: 5px solid #5d3a1b;
+  background: repeating-linear-gradient(92deg, rgba(60, 30, 8, 0.10) 0 2px, transparent 2px 7px), linear-gradient(90deg, #a8733c, #b98244 35%, #a16d38 70%, #b27c40);
+  box-shadow: inset 0 0 0 1px #c9995a, inset 0 0 18px rgba(40, 20, 5, 0.45); }
+.board.few { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 26rem)); justify-content: center; }
+.plqwrap { display: flex; flex-direction: column; }
+.yzday { align-self: center; margin-bottom: 0.3rem; padding: 0.12rem 0.7rem; background: #2a1a0b; color: #f0d9a4; font-family: var(--font-caps); font-weight: 600; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.plq { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.05rem; text-align: center; padding: 0.45rem 1.5rem 0.3rem; color: #e6c283;
+  background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1.5px) 0 0 / 5px 5px, radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.04) 0 1px, transparent 1.5px) 0 0 / 7px 7px, linear-gradient(180deg, #1b1917, #0f0e0d);
+  border-bottom: 7px solid #b8905a; box-shadow: 0 2px 3px rgba(30, 15, 4, 0.55), inset 0 -1px 0 #e3c690;
+  text-shadow: 0 1px 0 #8a6226, 1px 2px 2px rgba(0, 0, 0, 0.9); }
+.plq::before, .plq::after { content: ""; position: absolute; top: calc(50% - 0.5rem); width: 0.6rem; height: 0.6rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f1dfae, #9a7436 55%, #3f2c10); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.8); }
+.plq::before { left: 0.4rem; } .plq::after { right: 0.4rem; }
+.plq .he { font-family: var(--font-heb); font-weight: 700; font-size: 1.28rem; line-height: 1.25; }
+.plq .en { font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; letter-spacing: 0.13em; text-transform: uppercase; }
+.plq .dt { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; font-family: var(--font-display); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.07em; text-transform: uppercase; }
+.plq .dt span:only-child { margin: 0 auto; }
+.plq .dt [lang="he"] { font-family: var(--font-heb); font-size: 0.98rem; letter-spacing: 0; }
+.plq.fam .he { font-size: 1.1rem; } .plq.fam .ttl { font-size: 1.28rem; margin-bottom: 0.15rem; }
+.monthhead { grid-column: 1 / -1; text-align: center; color: #2a1a0b; font-family: var(--font-heb); font-weight: 700; font-size: 1.35rem; margin-top: 0.3rem; text-shadow: 0 1px 0 rgba(255, 230, 180, 0.5); }
+.monthhead small { font-family: var(--font-caps); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin-left: 0.5rem; }
 /* "How do we know?" button with the calculation on hover, focus or tap */
 .why { position: relative; display: inline-flex; align-items: center; gap: 0.3rem; margin-left: 0.4rem; cursor: help; color: var(--wine); white-space: nowrap; outline-offset: 2px; }
 .why .i { display: inline-flex; align-items: center; justify-content: center; width: 1.15em; height: 1.15em; border: 1.5px solid currentColor; border-radius: 50%; font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: 0.82em; line-height: 1; }
@@ -448,6 +472,12 @@ nav a { font-size: 0.88rem; }
       <ul class="rows" id="shSat"></ul>
       <div id="shNotes"></div>
     </div>
+  </div></section>
+
+  <section class="yz"><div class="wrap">
+    <h2 lang="he" dir="rtl">יארצייטן השבוע</h2>
+    <div class="board few" id="yzWeek"></div>
+    <a class="more" href="#memorial">See the whole memorial board</a>
   </div></section>
 
   <section class="tiles two-up"><div class="wrap">
@@ -617,6 +647,15 @@ nav a { font-size: 0.88rem; }
         <div class="ft">Chevra Shas of Toronto · 3545 Bathurst Street · chevrashas.ca</div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- MEMORIAL BOARD -->
+<div class="page" id="p-memorial">
+  <div class="pagehead"><div class="wrap"><div class="inner"><div class="heb" lang="he" dir="rtl">לוח הזכרון</div><h1>Memorial Board</h1></div></div></div>
+  <div class="wrap body">
+    <p class="lede" style="margin:0;text-align:center">The yahrzeit plaques on the wall of the beis medrash, in order of the year.</p>
+    <div class="board" id="yzAll"></div>
   </div>
 </div>
 
@@ -1176,6 +1215,185 @@ var CHARTS = [
       "</td><td>" + w.m + '</td><td class="key">' + w.mv + "</td><td>" + w.rt + '</td><td class="nt">' + notes.join(", ") + "</td></tr>";
   }).join("");
   $("chartPrint").addEventListener("click", function () { window.print(); });
+})();
+
+// ---- Memorial board. Each row: Hebrew line, English name, civil date on the plaque,
+// Hebrew date as written on the plaque, Hebrew month, day of the month. ----
+var YZ = [
+  ["ר׳ דוד ארי׳ ב״ר שמואל ע״ה", "Dawid Aria Handler", "1962-12-30", "ג׳ טבת תשכ״ג", "Tevet", 3],
+  ["ר׳ משה בן ר׳ דוב ז״ל", "Moshe Rosencweig", "1970-01-19", "י״ב שבט תש״ל", "Shevat", 12],
+  ["ר׳ מאיר יעקב ב״ר מרדכי מארקיל ע״ה", "Mayer Jakow Desenhaus", "1961-06-27", "י״ג תמוז תשכ״א", "Tamuz", 13],
+  ["ר׳ עזריאל ב״ר משה מנחם ע״ה", "Ezriel Greenbloom", "1948-10-14", "י״א תשרי תש״ט", "Tishri", 11],
+  ["ר׳ יעקב ב״ר משה ע״ה", "Jakow Shiff", "1951-07-15", "י״א תמוז תשי״א", "Tamuz", 11],
+  ["ר׳ נחמי׳ ב״ר אליהו ע״ה", "Nachamia Rubenstein", "1966-08-31", "ט״ו אלול תשכ״ו", "Elul", 15],
+  ["ר׳ שמואל שלמה ב״ר יעקב ע״ה", "Samuel Glass", "1955-12-13", "כ״ח כסלו תשט״ז", "Kislev", 28],
+  ["ר׳ דוד ארי׳ ב״ר ישראל יצחק ע״ה", "David Kaufman", "1948-07-25", "י״ח תמוז תש״ח", "Tamuz", 18],
+  ["ר׳ ירמי׳ בן ירחמיאל ע״ה", "Jeremiah Graftstein", "1969-01-09", "י״ט טבת תשכ״ט", "Tevet", 19],
+  ["ר׳ שלמה זלמן שו״ב בוימאייל ב״ר יהודה פסח וחנה ע״ה", "", "", "נפטר ביום ד׳ כ״ח שבט תש״ל", "Shevat", 28],
+  ["ר׳ אליקים געצל בן פנחס ירחמיאל ז״ל", "Getzel Stern", "1974-10-31", "ט״ו חשון תשל״ה", "Heshvan", 15],
+  ["ר׳ אפרים פישל ב״ר משה ע״ה", "Fishel Glicksman", "1961-10-25", "ט״ו מרחשון תשכ״ב", "Heshvan", 15],
+  ["ר׳ שמחה משה ב״ר שלמה ע״ה", "Moshe Goldrich", "1971-05-03", "ח׳ אייר תשל״א", "Iyar", 8],
+  ["ר׳ נפתלי הערצקא בן ר׳ יעקב", "Hercke Zuker", "1974-06-09", "י״ט סיון תשל״ד", "Sivan", 19],
+  ["ר׳ משה ב״ר אהרן ז״ל", "Moshe Blaufeld", "1975-11-05", "א׳ לחודש כסלו תשל״ו", "Kislev", 1],
+  ["ר׳ יצחק ב״ר משה ז״ל וואלפיש", "Yitzchok Walfish", "1961-08-23", "נפטר י״א אלול תשכ״א", "Elul", 11],
+  ["ר׳ אברהם ב״ר מרדכי מארקיל ע״ה", "Abraham Desenhaus", "1951-01-24", "כ׳ שבט תשי״א", "Shevat", 20],
+  ["ר׳ ישראל בן ר׳ משה ז״ל טאדער", "Israel Toder", "1977-01-24", "ה׳ שבט תשל״ז", "Shevat", 5],
+  ["ר׳ יחיאל חיים ב״ר דובער ע״ה", "Chil Kellerman", "1978-11-13", "י״ג חשון תשל״ט", "Heshvan", 13],
+  ["ר׳ ישראל שלמה ב״ר אליהו ע״ה", "Israel Guth", "1980-10-31", "נפ׳ כ״א מרחשון תשמ״א", "Heshvan", 21],
+  ["ר׳ נפתלי ב״ר טובי׳ ע״ה", "Naftule Green", "1963-10-09", "הושענא רבה תשכ״ד", "Tishri", 21],
+  ["ר׳ משה ב״ר דוב צבי ע״ה", "Moshe Poss", "1950-02-21", "ד׳ אדר תש״י", "Adar", 4],
+  ["ר׳ נפתלי בהרב ר׳ רפאל הכהן ע״ה", "Naftule Kirsh", "1951-05-21", "ט״ו אייר תשי״א", "Iyar", 15],
+  ["ר׳ זאב יהודא ב״ר שמואל זאנוויל ע״ה", "Wolf Zilberberg", "1966-07-10", "כ״ב תמוז תשכ״ו", "Tamuz", 22],
+  ["ר׳ משה ב״ר ישראל אברהם ע״ה", "Morris Blumenfeld", "1963-05-03", "ט׳ אייר תשכ״ג", "Iyar", 9],
+  ["ר׳ שלמה זלמן ב״ר חיים אביגדור ע״ה", "Solomon Zalman Mlotick", "1953-04-18", "ג׳ אייר תשי״ג", "Iyar", 3],
+  ["ר׳ יוסף פנחס ב״ר מאיר הלוי ע״ה", "Joseph Frankel", "1966-11-20", "ז׳ כסלו תשכ״ז", "Kislev", 7],
+  ["ר׳ משה זאב ב״ר חיים יוחנן הכהן ע״ה", "Morris Cohen", "1947-07-30", "י״ג אב תש״ז", "Av", 13],
+  ["ר׳ שמואל אברהם ב״ר חיים יחיאל ע״ה", "Abraham Hoffman", "1947-02-16", "כ״ו שבט תש״ז", "Shevat", 26],
+  ["ר׳ מאיר ב״ר שלמה דוד ע״ה", "Mayer Kleiner", "1955-09-27", "י״א תשרי תשט״ז", "Tishri", 11],
+  ["ר׳ שמואל אבא ב״ר חיים דוד ע״ה הי״ד", "Samuel Perl", "1945-01-19", "ה׳ שבט תש״ה", "Shevat", 5],
+  ["ר׳ רפאל בן ר׳ יהואל מיכל ע״ה", "Rafael Naiman", "1971-09-04", "י״ד אלול תשל״א", "Elul", 14],
+  ["ר׳ אהרן אליעזר בן ר׳ אברהם חיים ז״ל", "Aaron Kirshenbaum", "1911-11-05", "י״ד חשון תרע״ב", "Heshvan", 14],
+  ["ר׳ אברהם יהודה בן ר׳ אשר אפרים ז״ל", "Abraham Leib Plonka", "1972-02-28", "נפטר י״ג אדר תשל״ב", "Adar", 13],
+  ["ר׳ ישראל משה ב״ר צבי ע״ה", "Moshe Rosenbaum", "1973-02-22", "כ׳ אדר א׳ תשל״ג", "Adar I", 20],
+  ["ר׳ אברהם ב״ר אשר זעליג ע״ה", "Abraham Spiwack", "1939-10-25", "י״ב מרחשון ת״ש", "Heshvan", 12],
+  ["ר׳ מאיר בן ר׳ אביגדר ז״ל", "Mayer Spigel", "1974-12-09", "כ״ה כסלו תשל״ה", "Kislev", 25],
+  ["ר׳ יחיאל חיים בן ר׳ אלעזר ז״ל", "Chaim Wortman", "1977-03-30", "י״ב ניסן תשל״ז", "Nisan", 12],
+  ["ר׳ ישעיה יוסף ב״ר מיכאל ז״ל בידערמאן", "Shaye Yosef Biderman", "1978-10-16", "א׳ דסכות תשל״ט", "Tishri", 15],
+  ["ר׳ נחמיה ב״ר יעקב ראזענבערג ע״ה", "Nechemyah Rosenberg", "1969-10-04", "נפטר שמיני עצרת תש״ל", "Tishri", 22],
+  ["ר׳ יהודה ב״ר שמחה דוד ע״ה", "Judah Weinstock", "", "י״ג אדר תשל״ה", "Adar", 13],
+  ["אברהם זאב ב״ר מיכאל בידערמאן", "Abraham Biderman", "1985-04-25", "נפ׳ ד׳ אייר תשמ״ה", "Iyar", 4],
+  ["משה יצחק ב״ר שלמה הלוי אניסמאן", "", "", "נפ׳ י״ג אלול תשמ״ה", "Elul", 13],
+  ["שלמה זלמן ב״ר מרדכי", "Samuel Litvack", "1985-11-29", "ט״ז כסלו תשמ״ו", "Kislev", 16],
+  ["אפרים פישל ב״ר יעקב שלמה הכהן בעיקער", "Ephraim Fishel Baker", "1948-01-22", "י״א שבט תש״ח", "Shevat", 11],
+  ["ר׳ שמחה ב״ר יצחק", "Simcha Wolfish", "1985-08-24", "נפ׳ ז׳ אלול תשמ״ה", "Elul", 7],
+  ["ר׳ זאב ב״ר משה אהרן ע״ה", "William Citron", "1989-06-03", "כ״ט אייר תשמ״ט", "Iyar", 29],
+  ["ר׳ פנחס בארטה ב״ר שלמה ע״ה", "Pinchas Barth", "1992-08-29", "א׳ דר״ח אלול תשנ״ב", "Av", 30],
+  ["ר׳ אליקים געציל ב״ר ישראל ע״ה", "Getzel Steinberg", "1980-08-28", "נפ׳ ט״ז אלול תש״מ", "Elul", 16],
+  ["ר׳ יעקב דוד ב״ר אלימלך ז״ל", "Jacob Dovid Shafir", "1993-10-13", "כ״ח תשרי תשנ״ד", "Tishri", 28],
+  ["ר׳ בנימין ב״ר אריה לייב ע״ה", "Binyomin Rozner", "1990-04-24", "כ״ט ניסן תש״נ", "Nisan", 29],
+  ["ר׳ יוסף אריה לייב ב״ר משה הלוי", "Joseph Aryeh Leib Heber", "1988-12-31", "י׳ טבת תשמ״ח", "Tevet", 10],
+  ["ר׳ דוד ב״ר משה ע״ה פרנקפורט", "David Frankfurt", "1998-07-17", "כ״ג תמוז תשנ״ח", "Tamuz", 23],
+  ["ר׳ דוד ב״ר שלמה ע״ה", "David Kandel", "1971-09-26", "ז׳ תשרי תשל״ב", "Tishri", 7],
+  ["ר׳ מיכאל ב״ר מאיר ע״ה", "Michoel Kleiner", "1998-03-05", "ז׳ אדר תשנ״ח", "Adar", 7],
+  ["ר׳ אברהם שלמה ב״ר יחזקאל דוד ע״ה", "Abraham Solomon Blumenfeld", "1998-12-07", "ח״י כסלו תשנ״ט", "Kislev", 18],
+  ["ר׳ מאיר אריה ב״ר נפתלי הערצקא", "Leibel Sugar", "1999-11-03", "כ״ד מרחשון תש״ס", "Heshvan", 24],
+  ["ר׳ זאב ב״ר יצחק ע״ה", "Zev Krakowitz", "2003-06-06", "א׳ דחג השבועות תשס״ג", "Sivan", 6],
+  ["ר׳ ישראל דוב ב״ר זאב ע״ה", "Yisroel Krakowitz", "2008-04-10", "ה׳ ניסן תשס״ח", "Nisan", 5],
+  ["גיטיל בת ר׳ ישראל ע״ה", "Gitel Glass", "1957-10-12", "י״ז תשרי תשי״ח", "Tishri", 17],
+  ["גיטל פערל בוימאייל בת ר׳ משה יעקב ושרה אסתר ע״ה", "", "", "נפטרה עש״ק ב׳ דר״ח כסלו תשכ״ט", "Kislev", 1],
+  ["דאברע בת ר׳ אפרים פישל ז״ל", "Dobra Sugar", "1969-07-17", "ב׳ אב תשכ״ט", "Av", 2],
+  ["חי׳ בילא בת ר׳ יעקב ע״ה הי״ד", "Chaya Bela Perl", "1944-05-29", "ב׳ דשבועות תש״ד", "Sivan", 7],
+  ["חי׳ שרה בת ר׳ ידידי׳ ע״ה הי״ד", "Chaya Sarah Kleiner", "1945-01-19", "ה׳ שבט תש״ה", "Shevat", 5],
+  ["חנה הדס בת ר׳ גדלי׳ ע״ה", "Chana Hadas Kozubski", "1967-01-26", "ט״ו שבט תשכ״ז", "Shevat", 15],
+  ["דינה בת ר׳ אלימלך ע״ה", "Dena Naiman", "1963-08-14", "כ״ד אב תשכ״ג", "Av", 24],
+  ["איידיל הענע בת ר׳ שמחה בינם ז״ל", "Hena Kirshenbaum", "1925-03-07", "י״א אדר תרפ״ה", "Adar", 11],
+  ["פערקע בת ר׳ משה ע״ה", "Perke Kirsh", "1972-03-04", "י״ח אדר תשל״ב", "Adar", 18],
+  ["חנה בת ר׳ משה ע״ה", "Chana Spiwack", "1972-11-10", "ד׳ כסלו תשל״ג", "Kislev", 4],
+  ["אלטה בת ר׳ ישראל מאיר אשת ר׳ יעקב שיף ע״ה", "Alte Shiff", "1974-05-11", "י״ט אייר תשל״ד", "Iyar", 19],
+  ["רודה בינה בת ר׳ חיים עמנואל ז״ל", "Ruth Biderman", "1976-05-20", "כ׳ אייר תשל״ו", "Iyar", 20],
+  ["רויזע בת ר׳ אברהם ארי׳ ז״ל", "Rose Stern", "1976-03-24", "כ״א אדר שני תשל״ו", "Adar II", 21],
+  ["אסתר בת ר׳ אלעזר ז״ל גרין", "Esther Green", "1977-03-27", "ח׳ ניסן תשל״ז", "Nisan", 8],
+  ["חנה חי׳ בת ר׳ שלמה דוד ע״ה", "Chana Chaya Glicksman", "1977-06-29", "י״ג תמוז תשל״ז", "Tamuz", 13],
+  ["פעסיא רבקה בת הרב ר׳ ישראל גרשון ע״ה", "Riva Weinstock", "", "כ״א אייר תשל״ט", "Iyar", 21],
+  ["חיה שבע בת ר׳ זלמן ע״ה", "Helen Biderman", "1982-10-07", "כ׳ תשרי תשמ״ג", "Tishri", 20],
+  ["הינדא בת ר׳ ישראל צבי ע״ה", "Hilda Plonka", "1984-07-16", "ט״ז תמוז תשד״מ", "Tamuz", 16],
+  ["רחל בת ר׳ אהרן אליעזר", "Rachel Litvack", "1984-10-04", "כ״ה תשרי תשמ״ה", "Tishri", 25],
+  ["חנה בת ר׳ משה איסר", "Anne Frankel", "1985-11-21", "כ״ז חשון תשמ״ה", "Heshvan", 27],
+  ["ליבא בת ר׳ משה", "Liby Bliman", "1998-04-25", "כ״ט ניסן תשנ״ח", "Nisan", 29],
+  ["חוה בת ר׳ חיים מאיר יחיאל ע״ה", "Chava Rosensweig", "1967-01-30", "י״ט שבט תשכ״ז", "Shevat", 19],
+  ["חי׳ בת ר׳ חיים אליעזר ע״ה", "Chaia Desenhaus", "1950-04-15", "כ״ח ניסן תש״י", "Nisan", 28],
+  ["זלאטע פעריל בת ר׳ זאב וואלף ע״ה", "Zlata Paril Greenbloom", "1951-12-25", "כ״ו כסלו תשי״ב", "Kislev", 26],
+  ["ציפע בת ר׳ יעקב ע״ה", "Tzepa Handler", "1959-12-29", "כ״ח כסלו תש״כ", "Kislev", 28],
+  ["גיטיל בת ר׳ יצחק ע״ה", "Getal Cohen", "1963-05-24", "ר״ח סיון תשכ״ג", "Sivan", 1],
+  ["שפרינצע בת ר׳ יחזקאל ע״ה", "Shprintza Fortinsky", "1960-01-26", "כ״ו טבת תש״כ", "Tevet", 26],
+  ["דאברה בת ר׳ ישראל ע״ה", "Dobra Rubenstein", "1952-05-19", "כ״ד אייר תשי״ב", "Iyar", 24],
+  ["שיינדיל לאה בת ר׳ אברהם יוסף ע״ה", "Sheindil Kaufman", "1961-05-19", "ד׳ סיון תשכ״א", "Sivan", 4],
+  ["חנה מינדיל בת ר׳ אברהם דוד ע״ה", "Chana Zilberberg", "1934-04-20", "ה׳ אייר תרצ״ד", "Iyar", 5],
+  ["פייגא בת ר׳ מרדכי ע״ה", "Feiga Kelerman", "1954-09-19", "כ״א אלול תשי״ד", "Elul", 21],
+  ["רבקה געלי בת ר׳ שלמה זלמן ע״ה", "Rifka Gali Blumenfeld", "1957-07-20", "כ״א תמוז תשי״ז", "Tamuz", 21],
+  ["רייזיל בת ר׳ צבי ע״ה", "Reizil Mlotick", "1962-10-01", "ג׳ תשרי תשכ״ג", "Tishri", 3],
+  ["אסתר לאה בת ר׳ אליקום געציל", "Esther Stern", "1947-04-09", "י״ט ניסן תש״ז", "Nisan", 19],
+  ["צרקא בת ר׳ משה אהרן ע״ה", "Sorka Zucker", "1968-03-21", "כ״א אדר תשכ״ח", "Adar", 21],
+  ["חי׳ ליבא בת ר׳ צבי שלמה זלמן ע״ה", "Liba Graftstein", "1956-05-31", "כ״א סיון תשט״ז", "Sivan", 21],
+  ["חנה הענע בת ר׳ אלטר מנחם ז״ל", "Chana Hena Wortman", "1975-12-29", "כ״ה טבת תשל״ו", "Tevet", 25],
+  ["חי׳ שרה בת ר׳ דוב בעריל ע״ה", "Chaia Sura Hoffman", "1969-06-09", "כ״ג סיון תשכ״ט", "Sivan", 23],
+  ["ביילא בת חנינא ע״ה", "Bella Steinberg", "1959-01-06", "כ״ו טבת תשי״ט", "Tevet", 26],
+  ["שיינדל בת ר׳ חיים ראזענבערג ע״ה", "Sheindel Rosenberg", "1978-10-07", "נפטרה ו׳ תשרי תשל״ט", "Tishri", 6],
+  ["שרה טילא בת ר׳ הענדל ע״ה", "Sarah Anisman", "1981-02-22", "י״ח אדר תשמ״א", "Adar", 18],
+  ["סימא בת ישראל ע״ה", "Sima Blumenfeld", "1988-03-11", "כ״ב אדר תשמ״ח", "Adar", 22],
+  ["רויזע בת ר׳ יחיאל מעכל הכהן ע״ה", "Roiza Kandel", "1994-06-06", "כ״ח סיון תשנ״ד", "Sivan", 28]
+];
+// Family plaques: several names, one or more dates.
+var YZFAM = [
+  { ttl: "משפחת מי קאהן מעיר אפאלע", lines: ["אביו ר׳ יהודא צמח ב״ר פסח ע״ה", "אמו אדיל חי׳ אלטע בת ר׳ אברהם ע״ה", "אחיו אברהם ב״ר יהודא צמח ע״ה",
+      "אחיו מנחם ב״ר יהודא צמח ע״ה", "אחותו רייזיל בת ר׳ יהודא צמח ע״ה", "אחותו ברכה בת ר׳ יהודא צמח ע״ה", "נפטרו עשרה בטבת תש״ג"],
+    en: "", g: "Died December 18, 1942", hd: "", dates: [["Tevet", 10]] },
+  { ttl: "משפחת ר׳ שלמה זלמן ליטוואק מעיר ראדאם", lines: ["אביו ר׳ מרדכי בן ר׳ שלמה זלמן ז״ל", "אמו חיה ברכה בת ר׳ מאיר ז״ל",
+      "אחיו ר׳ שמואל יעקב בן ר׳ מרדכי ז״ל", "אחותו מרים בת ר׳ מרדכי ז״ל", "שנהרגו על קה״ש"],
+    en: "Litvack Family", g: "Dec. 28, 1942", hd: "כ׳ טבת תש״ג", dates: [["Tevet", 20]] },
+  { ttl: "לזכר נשמות", lines: ["אבי ר׳ דוד ב״ר אהרן זאב גוט", "אמי מרת חוה רחל בת ר׳ שלום", "אחי ישעיה יוסף, שמואל אריה", "וב״ב שנספו עקד״ה א׳ אלול תש״ב",
+      "אחי יעקב נעקה״ש י״ב כסלו תש״ד", "ואברהם ביינש, כ״ד חשון תש״ד", "אחותי חנה פייגל, שרה, רבקה", "וב״ב נעקה״ש ה׳ מנחם אב תש״ב", "ולז״נ חמי וחמותי",
+      "ר׳ יהודה צבי ב״ר בנימין הלוי", "ופראדל בת זאב וואזניצה", "נעקה״ש ה׳ מנחם אב תש״ד", "ה׳ ינקום דמם", "אחי יצחק משה, כ״ז אייר תשמ״ג", "ת׳ נ׳ צ׳ ב׳ ה׳"],
+    en: "Remembering our family from Sosnowiec, Poland", g: "Mr. & Mrs. Max Good", hd: "Kislev 5764",
+    dates: [["Elul", 1], ["Kislev", 12], ["Heshvan", 24], ["Av", 5], ["Iyar", 27]] }
+];
+var CIVMON = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+function civil(isoDate) { var a = isoDate.split("-"); return CIVMON[+a[1] - 1] + " " + (+a[2]) + ", " + a[0]; }
+function plaqueHtml(p) {
+  if (p.lines) {
+    return '<div class="plq fam"><div class="he ttl" lang="he" dir="rtl">' + p.ttl + "</div>" +
+      p.lines.map(function (l) { return '<div class="he" lang="he" dir="rtl">' + l + "</div>"; }).join("") +
+      (p.en ? '<div class="en">' + p.en + "</div>" : "") +
+      '<div class="dt">' + (p.g ? "<span>" + p.g + "</span>" : "") + (p.hd ? "<span>" + p.hd + "</span>" : "") + "</div></div>";
+  }
+  return '<div class="plq"><div class="he" lang="he" dir="rtl">' + p[0] + "</div>" + (p[1] ? '<div class="en">' + p[1] + "</div>" : "") +
+    '<div class="dt">' + (p[2] ? "<span>" + civil(p[2]) + "</span>" : "") + '<span lang="he" dir="rtl">' + p[3] + "</span></div></div>";
+}
+// Does a plaque date (month, day) fall on this Hebrew date? In a leap year a plain Adar date is kept
+// in Adar I; in an ordinary year Adar I and Adar II dates are both kept in Adar.
+var hebYear = new Intl.DateTimeFormat("en-u-ca-hebrew", { timeZone: "UTC", year: "numeric" });
+function isLeap(ms) {
+  var o = {}; hebYear.formatToParts(new Date(ms + DAY / 2)).forEach(function (p) { o[p.type] = p.value; });
+  var y = +(o.year || o.relatedYear); return (7 * y + 1) % 19 < 7;
+}
+function yzMatch(m, d, h, leap) {
+  if (d !== h.d) return false;
+  if (m === h.m) return true;
+  if (leap) return m === "Adar" && h.m === "Adar I";
+  return (m === "Adar I" || m === "Adar II") && h.m === "Adar";
+}
+function yzOn(ms) {
+  var h = hp(ms), leap = isLeap(ms), out = [];
+  YZ.forEach(function (p) { if (yzMatch(p[4], p[5], h, leap)) out.push(p); });
+  YZFAM.forEach(function (p) { if (p.dates.some(function (x) { return yzMatch(x[0], x[1], h, leap); })) out.push(p); });
+  return out;
+}
+// This week's yahrzeits, Sunday to Shabbos.
+(function () {
+  var t0 = torontoToday(), sun = t0 - new Date(t0).getUTCDay() * DAY, html = "", n = 0;
+  for (var i = 0; i < 7; i++) {
+    var day = sun + i * DAY, list = yzOn(day), dn = longDay.format(new Date(day)).split(",")[0].replace("Saturday", "Shabbos");
+    list.forEach(function (p) {
+      n++;
+      html += '<div class="plqwrap"><div class="yzday">' + (day === t0 ? "Today · " : "") + dn + ", " + hebDate(day + DAY / 2).replace(/ \d+$/, "") +
+        "</div>" + plaqueHtml(p) + "</div>";
+    });
+  }
+  $("yzWeek").innerHTML = html || '<p style="grid-column:1/-1;text-align:center;margin:0;color:#2a1a0b;font-weight:600">No yahrzeits on the memorial board this week.</p>';
+})();
+// The whole board, in order of the year from Tishrei.
+(function () {
+  var order = ["Tishri", "Heshvan", "Kislev", "Tevet", "Shevat", "Adar", "Adar I", "Adar II", "Nisan", "Iyar", "Sivan", "Tamuz", "Av", "Elul"];
+  var heb = { Tishri: "תשרי", Heshvan: "חשון", Kislev: "כסלו", Tevet: "טבת", Shevat: "שבט", Adar: "אדר", Nisan: "ניסן", Iyar: "אייר", Sivan: "סיון", Tamuz: "תמוז", Av: "אב", Elul: "אלול" };
+  var html = "";
+  ["Tishri", "Heshvan", "Kislev", "Tevet", "Shevat", "Adar", "Nisan", "Iyar", "Sivan", "Tamuz", "Av", "Elul"].forEach(function (m) {
+    var list = YZ.filter(function (p) { return p[4] === m || (m === "Adar" && /^Adar/.test(p[4])); })
+      .sort(function (a, b) { return a[5] - b[5] || order.indexOf(a[4]) - order.indexOf(b[4]); });
+    if (!list.length) return;
+    html += '<div class="monthhead"><span lang="he" dir="rtl">' + heb[m] + "</span><small>" + mName(m) + "</small></div>" + list.map(plaqueHtml).join("");
+  });
+  html += '<div class="monthhead"><span lang="he" dir="rtl">משפחות</span><small>Family memorials</small></div>' + YZFAM.map(plaqueHtml).join("");
+  $("yzAll").innerHTML = html;
 })();
 
 // History pictures open full size when tapped.
