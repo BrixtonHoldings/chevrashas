@@ -274,7 +274,7 @@ nav a { font-size: 0.88rem; }
 .cardhead.divided { margin-top: 0.5rem; padding-top: 0.35rem; border-top: 3px double var(--ink); }
 .cardhead .why .tip { text-align: left; left: 50%; transform: translateX(-50%); }
 @media (max-width: 699px) { .cardhead .why .tip { transform: none; left: 0.9rem; right: 0.9rem; } }
-.card .cardhead h3 { display: block; text-align: center; font-family: var(--font-heb); font-weight: 700; font-size: 1.5rem; letter-spacing: 0; line-height: 1.2; }
+.card .cardhead h3, .tile .cardhead h3 { color: var(--ink); display: block; text-align: center; font-family: var(--font-heb); font-weight: 700; font-size: 1.5rem; letter-spacing: 0; line-height: 1.2; }
 .card h3 { font-size: 1.25rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
 .card h3 .heb { color: var(--wine); font-size: 1.3rem; }
 .card .sub { color: var(--faded); font-size: 0.86rem; }
@@ -467,8 +467,10 @@ nav a { font-size: 0.88rem; }
       <ul class="rows" id="zmToday"></ul>
     </div>
     <div class="card shab">
-      <div class="eyebrow">This Shabbos</div>
-      <h3><span id="shName"></span> <span class="heb" lang="he" dir="rtl" id="shHeb"></span></h3>
+      <div class="cardhead">
+        <div class="eyebrow">This Shabbos</div>
+        <h3 class="heb" lang="he" dir="rtl" id="shHeb"></h3>
+      </div>
       <div class="subhead he" id="shFriHead"></div>
       <ul class="rows" id="shFri"></ul>
       <div class="subhead he" id="shSatHead"></div>
@@ -485,8 +487,10 @@ nav a { font-size: 0.88rem; }
 
   <section class="tiles two-up"><div class="wrap">
     <div class="tile">
-      <span class="tag" lang="he" dir="rtl" aria-hidden="true">דף היומי</span><h3>Daf Yomi</h3>
-      <div class="sub">Two shiurim daily, in Yiddish</div>
+      <div class="cardhead">
+        <h3 class="heb" lang="he" dir="rtl">דף היומי</h3>
+        <div class="sub">Two shiurim daily, in Yiddish</div>
+      </div>
       <p><strong>Today's daf:</strong> <span id="dafToday"></span></p>
       <p><strong>8:45 to 9:45 AM:</strong> Rabbi Chaim Tzvi Margulies</p>
       <p><strong>7:00 to 8:00 PM:</strong> Rabbi Chaim Mandel</p>
@@ -1414,7 +1418,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".story .fig img"), funct
   $("topdate").textContent = hebDate(torontoToday() + DAY / 2);
   $("parshaTop").textContent = "Parshas " + w.e;
   var fri = w.ms, sat = w.ms + DAY, notes = [];
-  $("shName").textContent = "Parshas " + w.e; $("shHeb").textContent = w.p;
+  $("shHeb").textContent = w.p;
   $("shFriHead").innerHTML = "<span>ערב שבת</span><span>" + monthDay.format(new Date(fri)) + "</span>";
   $("shFri").innerHTML = rowsHtml([{ n: "הדלקת נרות", t: w.c }, { n: "מנחה", t: w.fm }]);
   $("shSatHead").innerHTML = "<span>שבת קודש</span><span>" + monthDay.format(new Date(sat)) + "</span>";
