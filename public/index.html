@@ -1349,8 +1349,9 @@ function plaqueHtml(p) {
   return '<div class="plq"><div class="he" lang="he" dir="rtl">' + p[0] + "</div>" + (p[1] ? '<div class="en">' + p[1] + "</div>" : "") +
     '<div class="dt">' + (p[2] ? "<span>" + civil(p[2]) + "</span>" : "") + '<span lang="he" dir="rtl">' + p[3] + "</span></div></div>";
 }
-// Does a plaque date (month, day) fall on this Hebrew date? In a leap year a plain Adar date is kept
-// in Adar I; in an ordinary year Adar I and Adar II dates are both kept in Adar.
+// Does a plaque date (month, day) fall on this Hebrew date? In a leap year a plain Adar date is shown
+// in both Adars (Mishna Berura 568:42: the custom is Adar I, and it is right to keep Adar II as well);
+// in an ordinary year Adar I and Adar II dates are both kept in Adar.
 var hebYear = new Intl.DateTimeFormat("en-u-ca-hebrew", { timeZone: "UTC", year: "numeric" });
 function isLeap(ms) {
   var o = {}; hebYear.formatToParts(new Date(ms + DAY / 2)).forEach(function (p) { o[p.type] = p.value; });
@@ -1359,7 +1360,7 @@ function isLeap(ms) {
 function yzMatch(m, d, h, leap) {
   if (d !== h.d) return false;
   if (m === h.m) return true;
-  if (leap) return m === "Adar" && h.m === "Adar I";
+  if (leap) return m === "Adar" && (h.m === "Adar I" || h.m === "Adar II");
   return (m === "Adar I" || m === "Adar II") && h.m === "Adar";
 }
 function yzOn(ms) {
