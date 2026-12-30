@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Font options · Chevra Shas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;600;700&family=Noto+Serif:wght@400;600;700&family=Noto+Sans:wght@400;600&family=Frank+Ruhl+Libre:wght@400;500;700&family=EB+Garamond:wght@400;500;700&family=Bellefair&family=Tinos:wght@400;700&family=Heebo:wght@400;500;700&family=Roboto:wght@400;500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; padding: 1rem; background: #eadfc4; color: #1c1610; font-family: Arial, Helvetica, sans-serif; }
+h1 { font-size: 1.3rem; margin: 0 0 0.3rem; text-align: center; } .intro { text-align: center; margin: 0 0 1rem; font-size: 0.95rem; }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); max-width: 68rem; margin: 0 auto; }
+.opt { background: #f6eeda; border: 1px solid #1c1610; border-top: 5px solid #8a2318; padding: 0.8rem 1rem 1rem; }
+.num { font-weight: 700; color: #8a2318; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; }
+.opt h2 { margin: 0.1rem 0 0.2rem; font-size: 1.1rem; } .why { margin: 0 0 0.7rem; font-size: 0.88rem; color: #5a4a36; }
+.demo { border-top: 3px double #1c1610; padding-top: 0.6rem; font-family: var(--ui), sans-serif; }
+.eyebrow { text-align: center; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; font-size: 0.76rem; color: #8a2318; }
+.big { text-align: center; font-family: var(--he), serif; font-weight: 700; font-size: 1.7rem; line-height: 1.2; }
+ul { list-style: none; margin: 0.3rem 0 0.7rem; padding: 0; direction: rtl; }
+li { display: flex; justify-content: space-between; padding: 0.2rem 0; border-bottom: 1px dotted #8a7a60; }
+li span { font-family: var(--he), serif; font-size: 1.12rem; } li b { font-family: var(--en), serif; direction: ltr; font-variant-numeric: lining-nums tabular-nums; }
+h3 { font-family: var(--en), serif; font-weight: 700; font-size: 1.25rem; margin: 0 0 0.2rem; }
+.body { margin: 0 0 0.7rem; font-size: 1rem; line-height: 1.5; }
+.plq { background: #14120f; color: #e6c283; text-align: center; padding: 0.45rem 0.6rem; border-bottom: 6px solid #b8905a; text-shadow: 0 1px 0 #8a6226, 1px 2px 2px #000; }
+.plq div { font-family: var(--he), serif; font-weight: 700; font-size: 1.25rem; }
+.plq .pe { font-family: var(--en), serif; font-size: 1.02rem; letter-spacing: 0.13em; text-transform: uppercase; }
+.btn { display: inline-block; margin-top: 0.7rem; background: #8a2318; color: #f6eeda; padding: 0.3rem 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; font-size: 0.78rem; }
+</style></head><body>
+<h1>Font options for chevrashas.ca</h1>
+<p class="intro">Each box shows the same pieces of the site in a different Hebrew and English pairing. Tell Claude the number you like.</p>
+<div class="grid">
+<section class="opt" style="--he:'David Libre';--en:'Times New Roman', Times;--ui:Arial, Helvetica">
+  <div class="num">Option 1</div>
+  <h2>David Libre + Times New Roman</h2>
+  <p class="why">What the site uses now. Hebrew book face with the standard English serif.</p>
+  <div class="demo">
+    <div class="eyebrow">This Shabbos</div>
+    <div class="big" lang="he" dir="rtl">שמות</div>
+    <ul>
+      <li><span lang="he">הדלקת נרות</span><b>4:33</b></li>
+      <li><span lang="he">מנחה</span><b>4:41</b></li>
+      <li><span lang="he">מעריב מוצש״ק</span><b>5:52</b></li>
+      <li><span lang="he">סוף זמן ק״ש (גר״א)</span><b>10:05</b></li>
+    </ul>
+    <h3>One Hundred Years of Learning</h3>
+    <p class="body">Chevra Shas didn't start out as a shul. It started as a chevra, Yidden who sat down together over a Gemara.</p>
+    <div class="plq"><div lang="he" dir="rtl">ר׳ ירמי׳ בן ירחמיאל ע״ה</div><div class="pe">Jeremiah Graftstein</div></div>
+    <div class="btn">Print the chart (PDF)</div>
+  </div>
+</section>
+<section class="opt" style="--he:'Noto Serif Hebrew';--en:'Noto Serif';--ui:'Noto Sans'">
+  <div class="num">Option 2</div>
+  <h2>Noto Serif Hebrew + Noto Serif</h2>
+  <p class="why">One family drawn for both languages, so weights and heights match exactly.</p>
+  <div class="demo">
+    <div class="eyebrow">This Shabbos</div>
+    <div class="big" lang="he" dir="rtl">שמות</div>
+    <ul>
+      <li><span lang="he">הדלקת נרות</span><b>4:33</b></li>
+      <li><span lang="he">מנחה</span><b>4:41</b></li>
+      <li><span lang="he">מעריב מוצש״ק</span><b>5:52</b></li>
+      <li><span lang="he">סוף זמן ק״ש (גר״א)</span><b>10:05</b></li>
+    </ul>
+    <h3>One Hundred Years of Learning</h3>
+    <p class="body">Chevra Shas didn't start out as a shul. It started as a chevra, Yidden who sat down together over a Gemara.</p>
+    <div class="plq"><div lang="he" dir="rtl">ר׳ ירמי׳ בן ירחמיאל ע״ה</div><div class="pe">Jeremiah Graftstein</div></div>
+    <div class="btn">Print the chart (PDF)</div>
+  </div>
+</section>
+<section class="opt" style="--he:'Frank Ruhl Libre';--en:'EB Garamond';--ui:'EB Garamond'">
+  <div class="num">Option 3</div>
+  <h2>Frank Ruhl Libre + EB Garamond</h2>
+  <p class="why">The classic sefer look: Frank Ruhl is the face of most printed seforim; Garamond is its old-book English match.</p>
+  <div class="demo">
+    <div class="eyebrow">This Shabbos</div>
+    <div class="big" lang="he" dir="rtl">שמות</div>
+    <ul>
+      <li><span lang="he">הדלקת נרות</span><b>4:33</b></li>
+      <li><span lang="he">מנחה</span><b>4:41</b></li>
+      <li><span lang="he">מעריב מוצש״ק</span><b>5:52</b></li>
+      <li><span lang="he">סוף זמן ק״ש (גר״א)</span><b>10:05</b></li>
+    </ul>
+    <h3>One Hundred Years of Learning</h3>
+    <p class="body">Chevra Shas didn't start out as a shul. It started as a chevra, Yidden who sat down together over a Gemara.</p>
+    <div class="plq"><div lang="he" dir="rtl">ר׳ ירמי׳ בן ירחמיאל ע״ה</div><div class="pe">Jeremiah Graftstein</div></div>
+    <div class="btn">Print the chart (PDF)</div>
+  </div>
+</section>
+<section class="opt" style="--he:'Bellefair';--en:'Bellefair';--ui:'Bellefair'">
+  <div class="num">Option 4</div>
+  <h2>Bellefair</h2>
+  <p class="why">A single elegant serif that contains both Hebrew and English, light and formal.</p>
+  <div class="demo">
+    <div class="eyebrow">This Shabbos</div>
+    <div class="big" lang="he" dir="rtl">שמות</div>
+    <ul>
+      <li><span lang="he">הדלקת נרות</span><b>4:33</b></li>
+      <li><span lang="he">מנחה</span><b>4:41</b></li>
+      <li><span lang="he">מעריב מוצש״ק</span><b>5:52</b></li>
+      <li><span lang="he">סוף זמן ק״ש (גר״א)</span><b>10:05</b></li>
+    </ul>
+    <h3>One Hundred Years of Learning</h3>
+    <p class="body">Chevra Shas didn't start out as a shul. It started as a chevra, Yidden who sat down together over a Gemara.</p>
+    <div class="plq"><div lang="he" dir="rtl">ר׳ ירמי׳ בן ירחמיאל ע״ה</div><div class="pe">Jeremiah Graftstein</div></div>
+    <div class="btn">Print the chart (PDF)</div>
+  </div>
+</section>
+<section class="opt" style="--he:'Tinos';--en:'Tinos';--ui:Arial, Helvetica">
+  <div class="num">Option 5</div>
+  <h2>Tinos</h2>
+  <p class="why">A Times-style face with its own Hebrew, so both languages come from one font.</p>
+  <div class="demo">
+    <div class="eyebrow">This Shabbos</div>
+    <div class="big" lang="he" dir="rtl">שמות</div>
+    <ul>
+      <li><span lang="he">הדלקת נרות</span><b>4:33</b></li>
+      <li><span lang="he">מנחה</span><b>4:41</b></li>
+      <li><span lang="he">מעריב מוצש״ק</span><b>5:52</b></li>
+      <li><span lang="he">סוף זמן ק״ש (גר״א)</span><b>10:05</b></li>
+    </ul>
+    <h3>One Hundred Years of Learning</h3>
+    <p class="body">Chevra Shas didn't start out as a shul. It started as a chevra, Yidden who sat down together over a Gemara.</p>
+    <div class="plq"><div lang="he" dir="rtl">ר׳ ירמי׳ בן ירחמיאל ע״ה</div><div class="pe">Jeremiah Graftstein</div></div>
+    <div class="btn">Print the chart (PDF)</div>
+  </div>
+</section>
+<section class="opt" style="--he:'Heebo';--en:'Roboto';--ui:'Roboto'">
+  <div class="num">Option 6</div>
+  <h2>Heebo + Roboto</h2>
+  <p class="why">Clean and modern, no serifs. Heebo is the Hebrew companion to Roboto.</p>
+  <div class="demo">
+    <div class="eyebrow">This Shabbos</div>
+    <div class="big" lang="he" dir="rtl">שמות</div>
+    <ul>
+      <li><span lang="he">הדלקת נרות</span><b>4:33</b></li>
+      <li><span lang="he">מנחה</span><b>4:41</b></li>
+      <li><span lang="he">מעריב מוצש״ק</span><b>5:52</b></li>
+      <li><span lang="he">סוף זמן ק״ש (גר״א)</span><b>10:05</b></li>
+    </ul>
+    <h3>One Hundred Years of Learning</h3>
+    <p class="body">Chevra Shas didn't start out as a shul. It started as a chevra, Yidden who sat down together over a Gemara.</p>
+    <div class="plq"><div lang="he" dir="rtl">ר׳ ירמי׳ בן ירחמיאל ע״ה</div><div class="pe">Jeremiah Graftstein</div></div>
+    <div class="btn">Print the chart (PDF)</div>
+  </div>
+</section>
+<section class="opt" style="--he:'Rubik';--en:'Rubik';--ui:'Rubik'">
+  <div class="num">Option 7</div>
+  <h2>Rubik</h2>
+  <p class="why">One rounded modern sans with both languages. Friendly, least traditional.</p>
+  <div class="demo">
+    <div class="eyebrow">This Shabbos</div>
+    <div class="big" lang="he" dir="rtl">שמות</div>
+    <ul>
+      <li><span lang="he">הדלקת נרות</span><b>4:33</b></li>
+      <li><span lang="he">מנחה</span><b>4:41</b></li>
+      <li><span lang="he">מעריב מוצש״ק</span><b>5:52</b></li>
+      <li><span lang="he">סוף זמן ק״ש (גר״א)</span><b>10:05</b></li>
+    </ul>
+    <h3>One Hundred Years of Learning</h3>
+    <p class="body">Chevra Shas didn't start out as a shul. It started as a chevra, Yidden who sat down together over a Gemara.</p>
+    <div class="plq"><div lang="he" dir="rtl">ר׳ ירמי׳ בן ירחמיאל ע״ה</div><div class="pe">Jeremiah Graftstein</div></div>
+    <div class="btn">Print the chart (PDF)</div>
+  </div>
+</section>
+</div></body></html>
