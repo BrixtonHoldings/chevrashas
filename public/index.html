@@ -59,6 +59,8 @@ h1, h2, h3 { font-family: var(--font-caps); font-weight: 400; letter-spacing: 0.
 .topbar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; padding-top: 0.35rem; padding-bottom: 0.35rem; }
 .topbar a { color: #eadfc4; text-decoration: none; }
 .topbar .sep { opacity: .5; margin: 0 0.5rem; }
+.topbar a.toppdf { display: inline-block; margin-left: 0.8rem; padding: 0.05rem 0.5rem; border: 1px solid #b08a3c; color: #f0d9a4; font-size: 0.86em; line-height: 1.5; }
+.topbar a.toppdf:hover { background: #b08a3c; color: var(--ink); }
 
 /* Header: letterhead centred, menu centred beneath */
 .header .wrap { display: flex; flex-direction: column; align-items: center; gap: 1.3rem; padding-top: 1.5rem; padding-bottom: 0; }
@@ -252,9 +254,7 @@ nav a { font-size: 0.88rem; }
   .hero .inner { gap: 0.6rem; padding: 0.9rem 0.9rem 1rem; }
   .hero .emblem { height: 2.6rem; margin-bottom: 0.1rem; }
   .hero h1 { font-size: 1.45rem; margin: 0.1rem 0 0; white-space: nowrap; }
-  .hero p, .hero .cta .solid { display: none; }
-  .hero .cta { margin-top: 0.3rem; }
-  .hero .cta .btn { font-size: 0.72rem; padding: 0.22rem 0.7rem; }
+  .hero p, .hero .cta { display: none; }
 }
 .foot { text-align: center; }
 .lede .heb { font-style: normal; white-space: nowrap; }
@@ -384,6 +384,7 @@ nav a { font-size: 0.88rem; }
   .topbar { font-size: 0.72rem; letter-spacing: 0.05em; }
   .topbar .wrap { flex-wrap: nowrap; justify-content: center; white-space: nowrap; }
   .topbar .sep { margin: 0 0.35rem; }
+  .topbar a.toppdf { margin-left: 0.5rem; padding: 0 0.35rem; }
   .topcontact { display: none; }
   nav { flex-wrap: nowrap; gap: 0; }
   nav a { font-size: 0.7rem; letter-spacing: 0.06em; padding: 0.2rem 0.32rem; }
@@ -408,7 +409,7 @@ nav a { font-size: 0.88rem; }
   <span class="short" id="bannerShort"></span>
 </div>
 <div class="topbar"><div class="wrap">
-  <div><span id="topdate"></span><span class="sep">|</span><span id="parshaTop"></span></div>
+  <div><span id="topdate"></span><span class="sep">|</span><span id="parshaTop"></span><a class="toppdf" id="homePdf" href="#chart">Download PDF</a></div>
   <div class="topcontact"><a href="#contact">Contact Us</a></div>
 </div></div>
 
@@ -433,7 +434,6 @@ nav a { font-size: 0.88rem; }
       <p>Davening and learning every day of the year at 3545 Bathurst Street, in a shul now entering its hundredth year.</p>
       <div class="cta">
         <a class="btn solid" href="#times">This week's schedule</a>
-        <a class="btn light" id="homePdf" href="#chart">Print the chart (PDF)</a>
       </div>
     </div>
     <aside class="nextcard" aria-live="polite">
