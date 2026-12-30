@@ -459,7 +459,7 @@ nav a { font-size: 0.88rem; }
       <div class="cardhead">
       <div class="eyebrow">Today</div>
       <h3 class="heb" lang="he" dir="rtl">זמנים</h3>
-      <div class="sub"><span class="why" style="margin-left:0" tabindex="0" role="button" aria-label="How the zmanim are calculated"><span class="i" aria-hidden="true">i</span><span class="heb" lang="he" dir="rtl">מהיכי תיתי?</span><span class="tip" role="tooltip"><b lang="he">עלות השחר:</b> when the sun is 16.1° below the eastern horizon.<br><b lang="he">צאת הכוכבים:</b> when the sun is 7.5° below the western horizon.<br><b lang="he">גר״א:</b> the day runs from netz to shkiah.<br><b lang="he">מג״א:</b> the day runs from alos to nightfall at 16.1°.</span></span></div>
+      <div class="sub"><span class="why" style="margin-left:0" tabindex="0" role="button" aria-label="How the zmanim are calculated"><span class="i" aria-hidden="true">i</span><span class="heb" lang="he" dir="rtl">מהיכי תיתי?</span><span class="tip" role="tooltip"><b lang="he">עלות השחר:</b> when the sun is 16.1° below the eastern horizon.<br><b lang="he">צאת הכוכבים:</b> when the sun is 7.5° below the western horizon.<br><b lang="he">גר״א:</b> the day runs from netz to shkiah.<br><b lang="he">מג״א:</b> the day runs from alos to tzeis hakochavim.</span></span></div>
       </div>
       <ul class="rows" id="zmToday"></ul>
     </div>
@@ -554,7 +554,7 @@ nav a { font-size: 0.88rem; }
       </section>
       <section class="panel">
           <h2>Zmanim <span class="heb" lang="he" dir="rtl">זמני היום</span></h2>
-          <div class="daytext"><span id="zmDayText"></span> <span class="why" tabindex="0" role="button" aria-label="How the zmanim are calculated"><span class="i" aria-hidden="true">i</span><span class="heb" lang="he" dir="rtl">מהיכי תיתי?</span><span class="tip" role="tooltip"><b lang="he">עלות השחר:</b> when the sun is 16.1° below the eastern horizon.<br><b lang="he">צאת הכוכבים:</b> when the sun is 7.5° below the western horizon.<br><b lang="he">גר״א:</b> the day runs from netz to shkiah.<br><b lang="he">מג״א:</b> the day runs from alos to nightfall at 16.1°.</span></span></div>
+          <div class="daytext"><span id="zmDayText"></span> <span class="why" tabindex="0" role="button" aria-label="How the zmanim are calculated"><span class="i" aria-hidden="true">i</span><span class="heb" lang="he" dir="rtl">מהיכי תיתי?</span><span class="tip" role="tooltip"><b lang="he">עלות השחר:</b> when the sun is 16.1° below the eastern horizon.<br><b lang="he">צאת הכוכבים:</b> when the sun is 7.5° below the western horizon.<br><b lang="he">גר״א:</b> the day runs from netz to shkiah.<br><b lang="he">מג״א:</b> the day runs from alos to tzeis hakochavim.</span></span></div>
           <ul class="rows" id="zmDay"></ul>
           <p class="hint">Worked out for the shul's address; allow a minute or two either way.</p>
       </section>
@@ -1002,11 +1002,12 @@ function nowMinutes() {
 function span(n) { return n >= 60 ? Math.floor(n / 60) + " hr " + (n % 60 ? (n % 60) + " min" : "") : n + " min"; }
 
 // The zmanim of one day at the shul: alos at 16.1 degrees, tzeis at 7.5 degrees.
+// The Magen Avraham's day runs from that alos to that tzeis (the shul's own cheshbon).
 function zmanim(dayMs) {
   var d = new Date(dayMs), y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, dd = d.getUTCDate();
   function sun(z, rising) { return sunsetUtcMinutes(y, mo, dd, LAT, LON, z, rising); }
   var sr = sun(90.833, true), ss = sun(90.833, false), alos = sun(106.1, true), tz = sun(97.5, false), tzMA = sun(106.1, false);
-  var h = (ss - sr) / 12, hMA = (tzMA - alos) / 12, noon = (sr + ss) / 2;
+  var h = (ss - sr) / 12, hMA = (tz - alos) / 12, noon = (sr + ss) / 2;
   function at(min, how) { return dayMs + Math[how || "floor"](min) * MIN; }
   return [
     ["עלות השחר", at(alos, "round")], ["נץ החמה", at(sr, "round")],
