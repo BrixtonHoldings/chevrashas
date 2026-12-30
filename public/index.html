@@ -334,7 +334,8 @@ nav a { font-size: 0.88rem; }
 .why .heb { font-size: 1.05em; }
 .why .tip { display: none; position: absolute; z-index: 20; top: calc(100% + 0.35rem); left: 0; width: min(19rem, 78vw); white-space: normal; background: var(--ink); color: var(--paper-light); padding: 0.55rem 0.7rem; font-family: var(--font-body); font-size: 0.86rem; line-height: 1.45; font-weight: 400; box-shadow: 3px 3px 0 rgba(28, 22, 16, 0.25); cursor: default; }
 .why .tip b { color: #ffd23f; font-weight: 600; }
-.why:hover .tip, .why:focus .tip, .why:focus-within .tip { display: block; }
+.why.open .tip { display: block; }
+@media (hover: hover) { .why:hover .tip { display: block; } }
 @media (max-width: 699px) { .card, .panel { position: relative; } .why { position: static; } .why .tip { top: 5.3rem; left: 0.9rem; right: 0.9rem; width: auto; } }
 /* Next minyan line in the Today's Davening card */
 .nextm { font-family: var(--font-caps); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em; margin: 0.25rem auto 0.1rem; padding: 0.12rem 0.7rem; display: inline-block; background: var(--ink); color: var(--paper-light); }
@@ -462,7 +463,7 @@ nav a { font-size: 0.88rem; }
       <div class="cardhead">
       <div class="eyebrow">Today</div>
       <h3 class="heb" lang="he" dir="rtl">זמנים</h3>
-      <div class="sub"><span class="why" style="margin-left:0" tabindex="0" role="button" aria-label="How the zmanim are calculated"><span class="i" aria-hidden="true">i</span><span class="heb" lang="he" dir="rtl">מהיכי תיתי?</span><span class="tip" role="tooltip"><b lang="he">עלות השחר:</b> when the sun is 16.1° below the eastern horizon.<br><b lang="he">צאת הכוכבים:</b> when the sun is 7.5° below the western horizon.<br><b lang="he">גר״א:</b> the day runs from netz to shkiah.<br><b lang="he">מנחה גדולה:</b> half an hour after chatzos, or half a sha'ah zmanis when that is later.<br><b lang="he">מג״א:</b> the day runs from alos to tzeis hakochavim.</span></span></div>
+      <div class="sub"><span class="why" style="margin-left:0" tabindex="0" role="button" aria-label="How the zmanim are calculated"><span class="i" aria-hidden="true">i</span><span class="heb" lang="he" dir="rtl">מהיכי תיתי?</span><span class="tip" role="tooltip"><b lang="he">עלות השחר:</b> when the sun is 16.1° below the eastern horizon.<br><b lang="he">צאת הכוכבים:</b> when the sun is 7.5° below the western horizon.<br><b lang="he">גר״א:</b> the day runs from netz to shkiah.<br><b lang="he">מנחה גדולה:</b> half an hour after chatzos, or half a sha'ah zmanis when that is later.<br><b lang="he">מג״א:</b> the day runs from alos to tzeis hakochavim.<br><b lang="he">מנחה גדולה:</b> 30 minutes after chatzos, or half a sha'ah zmanis when that is longer.</span></span></div>
       </div>
       <ul class="rows" id="zmToday"></ul>
     </div>
@@ -561,7 +562,7 @@ nav a { font-size: 0.88rem; }
       </section>
       <section class="panel">
           <h2>Zmanim <span class="heb" lang="he" dir="rtl">זמני היום</span></h2>
-          <div class="daytext"><span id="zmDayText"></span> <span class="why" tabindex="0" role="button" aria-label="How the zmanim are calculated"><span class="i" aria-hidden="true">i</span><span class="heb" lang="he" dir="rtl">מהיכי תיתי?</span><span class="tip" role="tooltip"><b lang="he">עלות השחר:</b> when the sun is 16.1° below the eastern horizon.<br><b lang="he">צאת הכוכבים:</b> when the sun is 7.5° below the western horizon.<br><b lang="he">גר״א:</b> the day runs from netz to shkiah.<br><b lang="he">מנחה גדולה:</b> half an hour after chatzos, or half a sha'ah zmanis when that is later.<br><b lang="he">מג״א:</b> the day runs from alos to tzeis hakochavim.</span></span></div>
+          <div class="daytext"><span id="zmDayText"></span> <span class="why" tabindex="0" role="button" aria-label="How the zmanim are calculated"><span class="i" aria-hidden="true">i</span><span class="heb" lang="he" dir="rtl">מהיכי תיתי?</span><span class="tip" role="tooltip"><b lang="he">עלות השחר:</b> when the sun is 16.1° below the eastern horizon.<br><b lang="he">צאת הכוכבים:</b> when the sun is 7.5° below the western horizon.<br><b lang="he">גר״א:</b> the day runs from netz to shkiah.<br><b lang="he">מנחה גדולה:</b> half an hour after chatzos, or half a sha'ah zmanis when that is later.<br><b lang="he">מג״א:</b> the day runs from alos to tzeis hakochavim.<br><b lang="he">מנחה גדולה:</b> 30 minutes after chatzos, or half a sha'ah zmanis when that is longer.</span></span></div>
           <ul class="rows" id="zmDay"></ul>
           <p class="hint">Worked out for the shul's address; allow a minute or two either way.</p>
       </section>
@@ -1404,6 +1405,21 @@ function yzOn(ms) {
   html += '<div class="monthhead"><span lang="he" dir="rtl">משפחות</span><small>Family memorials</small></div>' + YZFAM.map(plaqueHtml).join("");
   $("yzAll").innerHTML = html;
 })();
+
+// The info button: tap or press Enter to open its note; tap it again, or anywhere else, to close.
+Array.prototype.forEach.call(document.querySelectorAll(".why"), function (w) {
+  w.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".tip")) return;
+    var was = w.classList.contains("open");
+    Array.prototype.forEach.call(document.querySelectorAll(".why.open"), function (x) { x.classList.remove("open"); });
+    if (!was) w.classList.add("open");
+    e.stopPropagation();
+  });
+  w.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); w.click(); } if (e.key === "Escape") w.classList.remove("open"); });
+});
+document.addEventListener("click", function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".why.open"), function (x) { x.classList.remove("open"); });
+});
 
 // History pictures open full size when tapped.
 Array.prototype.forEach.call(document.querySelectorAll(".story .fig img"), function (img) {
