@@ -301,6 +301,7 @@ nav a { font-size: 0.88rem; }
 .rows li.past { opacity: 0.45; }
 .rows li.next { background: rgba(176, 138, 60, 0.28); margin: 0 -0.5rem; padding-left: 0.5rem; padding-right: 0.5rem; border-bottom-color: transparent; font-weight: 600; }
 .rows li.next b { color: var(--wine); }
+.notebox.he { border-left: 0; border-right: 3px solid var(--brass); font-family: var(--font-heb); font-size: 1.05rem; line-height: 1.35; }
 .notebox { border-left: 3px solid var(--brass); background: rgba(176, 138, 60, 0.16); padding: 0.3rem 0.6rem; margin-top: 0.45rem; font-size: 0.9rem; }
 .tiles.two-up .wrap { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 @media (min-width: 860px) {
@@ -1470,14 +1471,37 @@ Array.prototype.forEach.call(document.querySelectorAll(".story .fig img"), funct
   $("shFri").innerHTML = rowsHtml([{ n: "הדלקת נרות", t: w.c }, { n: "מנחה", t: w.fm }]);
   $("shSatHead").innerHTML = "<span>שבת קודש</span><span>" + monthDay.format(new Date(sat)) + "</span>";
   $("shSat").innerHTML = rowsHtml([{ n: "שחרית", t: "9:00" }, { n: "מנחה", t: w.m }, { n: "מעריב מוצש״ק", t: w.mv }, { n: "רבינו תם", t: w.rt }]);
+  var HEBMON = { Tishri: "תשרי", Heshvan: "מרחשון", Kislev: "כסלו", Tevet: "טבת", Shevat: "שבט", Adar: "אדר", "Adar I": "אדר ראשון", "Adar II": "אדר שני",
+    Nisan: "ניסן", Iyar: "אייר", Sivan: "סיון", Tamuz: "תמוז", Av: "מנחם אב", Elul: "אלול" };
+  var HEBDAY = ["יום ראשון", "יום שני", "יום שלישי", "יום רביעי", "יום חמישי", "יום ששי", "יום שבת קודש"];
+  var HEBNOTE = { "Parshas Shekalim": "פרשת שקלים", "Parshas Zachor": "פרשת זכור", "Parshas Parah": "פרשת פרה", "Parshas HaChodesh": "פרשת החודש" };
+  // The molad of the month whose Rosh Chodesh is on rcMs: weekday, clock time and chalakim.
+  function molad(rcMs) {
+    var o = {}; hebYear.formatToParts(new Date(rcMs + DAY / 2)).forEach(function (p) { o[p.type] = p.value; });
+    var y = +(o.year || o.relatedYear), mk = hp(rcMs).m, leap = (7 * y + 1) % 19 < 7;
+    var seq = leap ? ["Tishri", "Heshvan", "Kislev", "Tevet", "Shevat", "Adar I", "Adar II", "Nisan", "Iyar", "Sivan", "Tamuz", "Av", "Elul"]
+                   : ["Tishri", "Heshvan", "Kislev", "Tevet", "Shevat", "Adar", "Nisan", "Iyar", "Sivan", "Tamuz", "Av", "Elul"];
+    var r = (y - 1) % 19, months = 235 * Math.floor((y - 1) / 19) + 12 * r + Math.floor((7 * r + 1) / 19) + seq.indexOf(mk);
+    // Parts since the start of the first day of the week (Saturday 6 pm); 25920 parts to a day, 1080 to an hour.
+    var parts = 31524 + months * 765433, dow = Math.floor(parts / 25920) % 7, rest = parts % 25920;
+    var hour = 18 + Math.floor(rest / 1080), ch = rest % 1080, civDow = (dow + 6) % 7;   // before midnight it is still the previous civil day
+    if (hour >= 24) { hour -= 24; civDow = dow; }
+    var when = hour < 12 ? "בבוקר" : hour < 18 ? "אחר הצהרים" : "בלילה", h12 = hour % 12 || 12, mins = Math.floor(ch / 18), chal = ch % 18;
+    return HEBDAY[civDow].replace(" קודש", "") + " " + when + ", " + h12 + ":" + (mins < 10 ? "0" : "") + mins + (chal ? " ו־" + chal + " חלקים" : "");
+  }
   events(sat).forEach(function (n) {
-    var m = /^Mevorchim (.*)$/.exec(n), days = [];
+    var m = /^Mevorchim (.*)$/.exec(n), days = [], rc = 0;
     if (m) {
-      for (var k = 1; k <= 8; k++) { if (events(sat + k * DAY).indexOf("Rosh Chodesh " + m[1]) >= 0) days.push(longDay.format(new Date(sat + k * DAY)).split(",")[0].replace("Saturday", "Shabbos")); }
-      notes.push("Shabbos Mevorchim. Rosh Chodesh " + m[1] + ": " + days.join(" and ") + ".");
-    } else notes.push(n + ".");
+      for (var k = 1; k <= 8; k++) {
+        if (events(sat + k * DAY).indexOf("Rosh Chodesh " + m[1]) >= 0) { days.push(HEBDAY[new Date(sat + k * DAY).getUTCDay()]); rc = sat + k * DAY; }
+      }
+      notes.push("שבת מברכים חודש " + HEBMON[hp(rc).m] + ". ראש חודש ב" + days.join(" וב") + ". המולד: " + molad(rc) + ".");
+    } else notes.push((HEBNOTE[n] || n) + ".");
   });
-  $("shNotes").innerHTML = notes.map(function (n) { return '<div class="notebox">' + n + "</div>"; }).join("");
+  $("shNotes").innerHTML = notes.map(function (n) {
+    var he = /[\u05d0-\u05ea]/.test(n);
+    return '<div class="notebox' + (he ? ' he" lang="he" dir="rtl' : "") + '">' + n + "</div>";
+  }).join("");
 })();
 
 // Tabs: one page at a time, chosen by the address hash.
