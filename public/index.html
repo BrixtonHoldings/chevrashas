@@ -284,6 +284,14 @@ nav a { font-size: 0.88rem; }
 .subhead.he { display: flex; justify-content: space-between; direction: rtl; font-family: var(--font-heb); font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: var(--wine); }
 .subhead.he span + span { font-family: var(--font-caps); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); direction: ltr; }
 .nm-name { direction: rtl; }
+.nm-pair { display: flex; direction: rtl; justify-content: center; margin: 0.1rem 0; }
+.nm-pair[hidden] { display: none; }
+.nm-pair > div { flex: 1; text-align: center; padding: 0 0.5rem; }
+.nm-pair > div + div { border-right: 1px dotted var(--faded); }
+.nm-pair .nm-name { text-align: center; font-size: 1.35rem; }
+.nm-pair .nm-time { font-size: 2.4rem; direction: ltr; }
+.nm-pair .nm-time small { font-size: 0.85rem; margin-left: 0.2rem; }
+.nm-pair .gone { opacity: 0.45; }
 .hero h1.heb { font-family: var(--font-heb); font-weight: 700; letter-spacing: 0; direction: rtl; }
 @media (min-width: 860px) { .hero h1.heb { text-align: left; font-size: 3.3rem; line-height: 1.1; } }
 @media (max-width: 699px) { .hero h1.heb { font-size: 1.8rem; } }
@@ -438,8 +446,11 @@ nav a { font-size: 0.88rem; }
     </div>
     <aside class="nextcard" aria-live="polite">
       <div class="eyebrow">Next minyan</div>
-      <div class="nm-name" id="nmName"></div>
-      <div class="nm-time"><span id="nmTime"></span><small id="nmAp"></small></div>
+      <div id="nmOne">
+        <div class="nm-name" id="nmName"></div>
+        <div class="nm-time"><span id="nmTime"></span><small id="nmAp"></small></div>
+      </div>
+      <div class="nm-pair" id="nmPair" hidden></div>
       <div class="nm-left" id="nmLeft"></div>
     </aside>
   </div></div></section>
@@ -1046,6 +1057,19 @@ function home() {
   if (nx) { $("nmLeft").textContent = nx.m === now ? "now" : "in " + span(nx.m - now); }
   else { nx = tm[0]; $("nmLeft").textContent = "tomorrow morning"; }
   $("nmName").textContent = nx.n; $("nmTime").textContent = nx.t; $("nmAp").textContent = nx.ap;
+  // Erev Shabbos, once Shacharis is over: show candle lighting and Mincha side by side.
+  var candle = null, ix = list.indexOf(nx);
+  list.forEach(function (x) { if (x.info) candle = x; });
+  var pair = candle && ix > 0 && !nx.info && list.indexOf(candle) === ix - 1;
+  $("nmOne").hidden = !!pair; $("nmPair").hidden = !pair;
+  if (pair) {
+    $("nmPair").innerHTML = [candle, nx].map(function (x) {
+      return "<div" + (x.m < now ? ' class="gone"' : "") + '><div class="nm-name" lang="he">' + x.n + '</div><div class="nm-time">' + x.t +
+        "<small>" + x.ap.toLowerCase() + "</small></div></div>";
+    }).join("");
+    var first = candle.m >= now ? candle : nx;
+    $("nmLeft").textContent = first.m === now ? "now" : "in " + span(first.m - now);
+  }
   $("dvDate").textContent = longDay.format(new Date(t0)) + (t.special ? " · " + t.special : "");
   $("dvToday").innerHTML = rowsHtml(list, now) + (sp && sp.noSecond ? '<li class="past"><span lang="he">מעריב ב׳</span><b dir="ltr">Not today</b></li>' : "");
   $("dvShiurim").innerHTML = rowsHtml([{ n: "שיעור בוקר", t: "8:45", m: 525 }, { n: "שיעור ערב", t: "7:00", m: 1140 }])
