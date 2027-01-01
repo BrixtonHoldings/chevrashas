@@ -1068,8 +1068,6 @@ function home() {
       return "<div" + (x.m < now ? ' class="gone"' : "") + '><div class="nm-name" lang="he">' + x.n + '</div><div class="nm-time">' + x.t +
         "<small>" + x.ap.toLowerCase() + "</small></div></div>";
     }).join("");
-    var first = candle.m >= now ? candle : nx;
-    $("nmLeft").textContent = first.m === now ? "now" : "in " + span(first.m - now);
   }
   $("dvDate").textContent = longDay.format(new Date(t0)) + (t.special ? " · " + t.special : "");
   $("dvToday").innerHTML = rowsHtml(list, now) + (sp && sp.noSecond ? '<li class="past"><span lang="he">מעריב ב׳</span><b dir="ltr">Not today</b></li>' : "");
